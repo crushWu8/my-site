@@ -125,21 +125,23 @@ h1{font-size:42px; font-weight:700; margin:0 0 22px}
 /* ===== About (two-column) ===== */
 .about{
   display:grid;
-  grid-template-columns:280px minmax(0, 620px);  /* photo | text: about 70 characters per line */
+  grid-template-columns:340px minmax(0, 620px);  /* photo | text: about 70 characters per line */
   justify-content:center;
-  gap:64px;
+  gap:56px;
   align-items:start;
 }
-.photo{position:sticky; top:110px}              /* photo stays beside the text while scrolling */
+/* photo top lines up with the letters of the greeting line:
+   heading 42px x 1.1 + 18px gap + ~10px from the line box to the tops of "Hey" */
+.photo{position:sticky; top:110px; margin-top:74px}  /* stays beside the text while scrolling */
 .photo img{
   display:block; width:100%; height:auto; border-radius:14px; box-shadow:var(--shadow);
 }
-.content h1{margin:0 0 18px; line-height:1.1}   /* heading top lines up with photo top */
+.content h1{margin:0 0 18px; line-height:1.1}
 .content .greet{font-size:20px; margin:0 0 26px}
 .content p{margin:0 0 20px; color:var(--text-strong); font-size:17px; line-height:1.8}
 @media (max-width:900px){
   .about{grid-template-columns:minmax(0, 620px); gap:32px}
-  .photo{position:static; width:240px}
+  .photo{position:static; width:280px; margin-top:0}
 }
 
 /* ===== Cards (Coursework & Contact) ===== */
