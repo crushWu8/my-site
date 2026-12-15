@@ -191,6 +191,10 @@ h1{font-size:42px; font-weight:700; margin:0 0 22px}
 .post-content blockquote{border-left:3px solid var(--border); margin:16px 0; padding-left:16px; color:var(--muted); font-style:italic}
 .post-content a{text-decoration:underline; text-underline-offset:3px}
 .post-content img{max-width:100%; height:auto; border-radius:8px}
+.post-content table{display:block; max-width:100%; overflow-x:auto; border-collapse:collapse; margin:0 0 20px; font-size:15px; color:var(--text-strong)}
+.post-content th, .post-content td{padding:8px 14px; border-bottom:1px solid var(--border); text-align:left; vertical-align:top}
+.post-content th{font-weight:600; border-bottom:2px solid var(--border-hover)}
+.post-content mjx-container[display="true"]{overflow-x:auto; overflow-y:hidden; max-width:100%}
 .post-back{margin-top:48px; font-size:14px}
 .post-back a{color:var(--muted)}
 
