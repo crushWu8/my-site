@@ -180,6 +180,39 @@ h1{font-size:42px; font-weight:700; margin:0 0 22px}
 .icon-btn:active{ transform: translateY(0) }
 .icon-btn svg{width:22px; height:22px}
 
+/* ===== Contact form (Web3Forms) ===== */
+.contact-form{margin-top:22px; padding-top:20px; border-top:1px solid var(--border)}
+.contact-form .form-lead{margin:0 0 14px; color:var(--muted); font-size:15px}
+.contact-form label{display:block; font-size:14px; color:var(--muted); margin-bottom:12px}
+.contact-form input, .contact-form textarea{
+  display:block; width:100%; margin-top:6px; padding:10px 12px;
+  font:inherit; font-size:16px; line-height:1.5; color:var(--text-strong);  /* 16px stops iPhone zooming in */
+  background:var(--card-2); border:1px solid var(--border-hover); border-radius:10px;
+  transition:border-color .15s ease, background .15s ease;
+}
+:root[data-theme="light"] .contact-form input,
+:root[data-theme="light"] .contact-form textarea,
+:root[data-theme="light"] .send-btn{background:#fff}  /* white fields stand out on the light grey card */
+.contact-form textarea{resize:vertical; min-height:120px}
+.contact-form input:focus, .contact-form textarea:focus{outline:none; border-color:var(--muted); background:var(--card-2-hover)}
+.contact-form .hp{display:none}
+.form-row{display:grid; grid-template-columns:1fr 1fr; gap:12px}
+.form-actions{display:flex; align-items:center; gap:14px; flex-wrap:wrap; margin-top:4px}
+.send-btn{
+  font:inherit; font-size:16px; padding:9px 24px; border-radius:10px; cursor:pointer;
+  color:var(--text); background:var(--card-2); border:1px solid var(--border-hover);
+  box-shadow:0 8px 18px rgba(0,0,0,.25);
+  transition:transform .15s ease, background .15s ease, border-color .15s ease;
+}
+.send-btn:hover, :root[data-theme="light"] .send-btn:hover{transform:translateY(-2px); background:var(--card-2-hover)}
+.send-btn:disabled{opacity:.6; cursor:default; transform:none}
+.contact-form .form-status{margin:0; font-size:14px; color:var(--muted)}
+.contact-form .form-status.ok{color:#16a34a}
+.contact-form .form-status.err{color:#dc2626}
+@media (max-width:640px){
+  .form-row{grid-template-columns:1fr; gap:0}
+}
+
 /* ===== Blog ===== */
 .blog-list, .post{position:relative; z-index:1}
 .post-list{list-style:none; padding:0; margin:28px 0 0}
@@ -207,6 +240,8 @@ h1{font-size:42px; font-weight:700; margin:0 0 22px}
 .post-content th, .post-content td{padding:8px 14px; border-bottom:1px solid var(--border); text-align:left; vertical-align:top}
 .post-content th{font-weight:600; border-bottom:2px solid var(--border-hover)}
 .post-content mjx-container[display="true"]{overflow-x:auto; overflow-y:hidden; max-width:100%}
+.comments{margin-top:56px; padding-top:28px; border-top:1px solid var(--border)}
+.comments h2{font-size:24px; margin:0 0 16px}
 .post-back{margin-top:48px; font-size:14px}
 .post-back a{color:var(--muted)}
 

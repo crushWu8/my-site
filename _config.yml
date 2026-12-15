@@ -10,6 +10,20 @@ permalink: /blog/:title/
 plugins:
   - jekyll-feed
 
+# Contact form on contact.html, handled by Web3Forms (free: 250 messages a month).
+# Get a key at https://web3forms.com (enter the address that should receive messages),
+# then paste it between the quotes. The form stays hidden while this is empty.
+web3forms_key: ""
+
+# Comments under blog posts, stored in this repo's GitHub Discussions via giscus (free).
+# Needs Discussions turned on for crushWu8/my-site and the giscus app installed on it.
+# Comments stay hidden until category_id is filled in.
+giscus:
+  repo: "crushWu8/my-site"
+  repo_id: "R_kgDOQM6Ztw"
+  category: "Announcements"
+  category_id: ""
+
 exclude:
   - README.md
   - Gemfile

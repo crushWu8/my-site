@@ -11,6 +11,49 @@ nav: blog
     <div class="post-content">
       {{ content }}
     </div>
+
+    {% assign gc = site.giscus %}
+    {% assign gc_cat = gc.category_id | strip %}
+    {% if gc_cat != "" %}
+    <section class="comments" aria-labelledby="comments-title">
+      <h2 id="comments-title">Comments</h2>
+      <div id="giscus-box"></div>
+    </section>
+    <script>
+      // giscus: comments live in GitHub Discussions; the widget follows the site's light/dark toggle.
+      (function(){
+        function giscusTheme(){
+          return document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'transparent_dark';
+        }
+        var s = document.createElement('script');
+        s.src = 'https://giscus.app/client.js';
+        s.async = true;
+        s.crossOrigin = 'anonymous';
+        var cfg = {
+          'repo': '{{ gc.repo }}', 'repo-id': '{{ gc.repo_id }}',
+          'category': '{{ gc.category }}', 'category-id': '{{ gc_cat }}',
+          'mapping': 'pathname', 'strict': '1', 'reactions-enabled': '1', 'emit-metadata': '0',
+          'input-position': 'top', 'lang': 'en', 'loading': 'lazy', 'theme': giscusTheme()
+        };
+        for (var k in cfg) s.setAttribute('data-' + k, cfg[k]);
+        document.getElementById('giscus-box').appendChild(s);
+        // The comments frame loads lazily, so a theme switch can happen before it is ready:
+        // message it once it has loaded, otherwise just change the theme it will load with.
+        var ready = false;
+        window.addEventListener('message', function(e){ if (e.origin === 'https://giscus.app') ready = true; });
+        window.addEventListener('themechange', function(){
+          var f = document.querySelector('iframe.giscus-frame');
+          if (!f) { s.setAttribute('data-theme', giscusTheme()); return; }
+          if (ready) {
+            f.contentWindow.postMessage({giscus: {setConfig: {theme: giscusTheme()}}}, 'https://giscus.app');
+          } else {
+            var u = new URL(f.src); u.searchParams.set('theme', giscusTheme()); f.src = u.toString();
+          }
+        });
+      })();
+    </script>
+    {% endif %}
+
     <p class="post-back"><a href="{{ '/blog/' | relative_url }}">← All posts</a></p>
   </article>
 </main>
