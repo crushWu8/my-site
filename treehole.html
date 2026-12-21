@@ -1,15 +1,14 @@
 ---
 layout: default
-title: Tree Hole
+title: Tree Hole · Blog
 nav: blog
 description: A quiet corner of Shanghao Wu's blog for small thoughts and passing moods.
 permalink: /blog/treehole/
 ---
 <main class="wrap">
   <section class="blog-list">
-    <h1>Tree Hole</h1>
-    <p class="desc treehole-intro">In Wong Kar-wai's <em>In the Mood for Love</em>, there is an old custom: if you have a secret you can't tell anyone, you climb a mountain, find a tree, carve a hole in it, whisper the secret inside, and seal it with mud. This is my tree hole, for small thoughts, passing moods, and things I just need to say out loud.</p>
-    {% include blog-tabs.html current="treehole" %}
+    {% include blog-header.html current="treehole" %}
+    <p class="column-intro">In Wong Kar-wai's <em>In the Mood for Love</em>, there is an old custom: if you have a secret you can't tell anyone, you climb a mountain, find a tree, carve a hole in it, whisper the secret inside, and seal it with mud. This is my tree hole, for small thoughts, passing moods, and things I just need to say out loud.</p>
 
     {% assign entries = site.treehole | sort: "date" | reverse %}
     {% if entries.size > 0 %}
