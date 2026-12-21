@@ -1,0 +1,33 @@
+---
+layout: default
+title: Tree Hole
+nav: blog
+description: A quiet corner of Shanghao Wu's blog for small thoughts and passing moods.
+permalink: /blog/treehole/
+---
+<main class="wrap">
+  <section class="blog-list">
+    <h1>Tree Hole <span class="zh-sub" lang="zh">树洞</span></h1>
+    <p class="desc">A quiet corner for small thoughts, passing moods, and things I just need to say out loud.</p>
+    {% include blog-tabs.html current="treehole" %}
+
+    {% assign entries = site.treehole | sort: "date" | reverse %}
+    {% if entries.size > 0 %}
+      <ol class="treehole-list">
+        {% for entry in entries %}
+          <li class="treehole-item">
+            <header>
+              <time datetime="{{ entry.date | date_to_xmlschema }}">{{ entry.date | date: "%B %-d, %Y" }}</time>
+              <h2><a href="{{ entry.url | relative_url }}">{{ entry.title }}</a></h2>
+            </header>
+            <div class="post-content">
+              {{ entry.content }}
+            </div>
+          </li>
+        {% endfor %}
+      </ol>
+    {% else %}
+      <p class="empty">Nothing whispered here yet.</p>
+    {% endif %}
+  </section>
+</main>

@@ -7,6 +7,27 @@ baseurl: "/my-site"
 markdown: kramdown
 permalink: /blog/:title/
 
+# 树洞 (Tree Hole): a column of the blog at /blog/treehole/, kept apart from the main post list and the RSS feed.
+# To add an entry, copy _treehole/_template.md to _treehole/YYYY-MM-DD-some-name.md and write.
+collections:
+  treehole:
+    output: true
+    permalink: /blog/treehole/:title/
+
+defaults:
+  # nav: blog underlines "Blog" in the top menu (the layout's own nav: blog does not reach page.nav)
+  - scope:
+      path: ""
+      type: posts
+    values:
+      nav: blog
+  - scope:
+      path: ""
+      type: treehole
+    values:
+      layout: post
+      nav: blog
+
 plugins:
   - jekyll-feed
 
