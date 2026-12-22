@@ -9,7 +9,7 @@ excerpt: The fancy method won by 7 points. Then I made the test set bigger, and 
 <script>
   window.MathJax = { options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] } };
 </script>
-<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<script defer src="{{ '/assets/vendor/mathjax-3.2.2/es5/tex-chtml.js' | relative_url }}"></script>
 
 > **Update, December 2026.** The Extended Yale B results below were measured on full frames, and in this copy of the dataset every person was photographed against a different background: a 1-NN classifier that sees only two 20-pixel strips of background, and no face, identifies all 28 people. On face crops the tie survives (KPCA still equals PCA, and the 5× rule still makes the kernel nearly linear), but accuracy drops to about 66% with 20 training images per person, and the boring baseline stops being hard to beat: Fisherfaces (PCA + LDA) reach 94%. The corrected study is a four-part series starting with [Part 1]({{ '/blog/pca-is-an-eigenvalue-problem/' | relative_url }}); the face results are in [Part 3]({{ '/blog/faces-pca-vs-kpca/' | relative_url }}) and [Part 4]({{ '/blog/fisherfaces-lda/' | relative_url }}).
 

@@ -31,6 +31,11 @@ defaults:
 plugins:
   - jekyll-feed
 
+# Visitor counter (the site-stats Cloudflare Worker). Every page reports a visit to <stats_url>/api/track,
+# and the map on contact.html reads <stats_url>/api/stats. *.workers.dev is blocked in mainland China,
+# so once the Worker has a domain of its own, put that address here (no trailing slash).
+stats_url: "https://site-stats.crushwu8.workers.dev"
+
 # Contact form on contact.html, handled by Web3Forms (free: 250 messages a month).
 # Get a key at https://web3forms.com (enter the address that should receive messages),
 # then paste it between the quotes. The form stays hidden while this is empty.

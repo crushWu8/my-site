@@ -95,8 +95,10 @@ permalink: /contact.html
 </script>
 {% endif %}
 
+<!-- Libraries and map data are served from this site (assets/vendor), not a CDN that mainland China blocks. -->
+<script src="{{ '/assets/vendor/motion-10.16.4.min.js' | relative_url }}"></script>
 <script type="module">
-  import { animate } from "https://cdn.jsdelivr.net/npm/motion@10.16.4/+esm";
+  const { animate } = window.Motion;
 
   const blink = () => {
     const L = document.getElementById("eyeL");
@@ -114,8 +116,8 @@ permalink: /contact.html
   cycle(); setInterval(cycle, 8000);
 </script>
 
-<script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/topojson-client@3/dist/topojson-client.min.js"></script>
+<script src="{{ '/assets/vendor/d3-7.9.2.min.js' | relative_url }}"></script>
+<script src="{{ '/assets/vendor/topojson-client-3.1.0.min.js' | relative_url }}"></script>
 <script>
   const wrap = document.getElementById('geochart');
   const countEl = document.querySelector('.visitors-count');
@@ -154,8 +156,8 @@ permalink: /contact.html
   (async () => {
     try {
       const [statsRes, worldRes] = await Promise.all([
-        fetch('https://site-stats.crushwu8.workers.dev/api/stats'),
-        fetch('https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json'),
+        fetch('{{ site.stats_url }}/api/stats'),
+        fetch('{{ "/assets/vendor/world-atlas-2.0.2-countries-110m.json" | relative_url }}'),
       ]);
       const data = await statsRes.json();
       const world = await worldRes.json();

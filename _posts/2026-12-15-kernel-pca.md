@@ -9,7 +9,7 @@ excerpt: "Change the inner product, keep the eigenproblem: Kernel PCA from the k
 <script>
   window.MathJax = { options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] } };
 </script>
-<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<script defer src="{{ '/assets/vendor/mathjax-3.2.2/es5/tex-chtml.js' | relative_url }}"></script>
 
 *Series: Linear Algebra for Face Recognition — [1 PCA]({{ '/blog/pca-is-an-eigenvalue-problem/' | relative_url }}) · 2 Kernel PCA · [3 Faces: PCA vs KPCA]({{ '/blog/faces-pca-vs-kpca/' | relative_url }}) · [4 Fisherfaces (LDA)]({{ '/blog/fisherfaces-lda/' | relative_url }})*
 

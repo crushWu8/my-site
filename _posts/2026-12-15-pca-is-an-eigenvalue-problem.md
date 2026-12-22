@@ -9,7 +9,7 @@ excerpt: "Maximum variance, the spectral theorem, the SVD and the Gram-matrix tr
 <script>
   window.MathJax = { options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] } };
 </script>
-<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<script defer src="{{ '/assets/vendor/mathjax-3.2.2/es5/tex-chtml.js' | relative_url }}"></script>
 
 *Series: Linear Algebra for Face Recognition — 1 PCA · [2 Kernel PCA]({{ '/blog/kernel-pca/' | relative_url }}) · [3 Faces: PCA vs KPCA]({{ '/blog/faces-pca-vs-kpca/' | relative_url }}) · [4 Fisherfaces (LDA)]({{ '/blog/fisherfaces-lda/' | relative_url }})*
 
