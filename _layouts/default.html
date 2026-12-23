@@ -8,6 +8,40 @@
   <title>{% if page.title and page.title != site.title %}{{ page.title }} · {{ site.title }}{% else %}{{ site.title }}{% endif %}</title>
   <link rel="stylesheet" href="{{ '/styles.css' | relative_url }}">
   {% feed_meta %}
+  <script>
+  // statsFetch('/api/track') or statsFetch('/api/stats'): asks the visitor counter, trying each address
+  // in site.stats_urls (_config.yml) in turn. An address that can't be reached (*.workers.dev from
+  // mainland China), takes over 6 seconds, or answers with a server error is skipped. The address
+  // that answered is saved and tried first on the next page.
+  window.statsFetch = (function(){
+    var urls = {{ site.stats_urls | jsonify }};
+    var KEY = 'statsBase';
+    function ordered(){
+      var saved = null;
+      try { saved = localStorage.getItem(KEY); } catch(e){}
+      if (saved && urls.indexOf(saved) > 0) return [saved].concat(urls.filter(function(u){ return u !== saved; }));
+      return urls.slice();
+    }
+    return function(path){
+      var list = ordered();
+      function attempt(i){
+        if (i >= list.length) return Promise.reject(new Error('Visitor counter unreachable'));
+        var ctl = typeof AbortController === 'function' ? new AbortController() : null;
+        var timer = ctl ? setTimeout(function(){ ctl.abort(); }, 6000) : null;
+        return fetch(list[i] + path, ctl ? { signal: ctl.signal } : undefined).then(function(res){
+          clearTimeout(timer);
+          if (res.status >= 500) return attempt(i + 1);
+          try { localStorage.setItem(KEY, list[i]); } catch(e){}
+          return res;
+        }, function(){
+          clearTimeout(timer);
+          return attempt(i + 1);
+        });
+      }
+      return attempt(0);
+    };
+  })();
+  </script>
 </head>
 <body>
   <nav class="nav">
@@ -45,6 +79,6 @@
     window.addEventListener('scroll', onScroll, {passive:true});
   })();
   </script>
-  <script>fetch('{{ site.stats_url }}/api/track').catch(() => {});</script>
+  <script>statsFetch('/api/track').catch(function(){});</script>
 </body>
 </html>

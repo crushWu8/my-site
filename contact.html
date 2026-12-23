@@ -156,7 +156,7 @@ permalink: /contact.html
   (async () => {
     try {
       const [statsRes, worldRes] = await Promise.all([
-        fetch('{{ site.stats_url }}/api/stats'),
+        statsFetch('/api/stats'),
         fetch('{{ "/assets/vendor/world-atlas-2.0.2-countries-110m.json" | relative_url }}'),
       ]);
       const data = await statsRes.json();
