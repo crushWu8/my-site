@@ -274,16 +274,15 @@ h1{font-size:42px; font-weight:700; margin:0 0 22px}
 }
 .treehole body{font-family:Baskerville,Georgia,"Songti SC","Source Han Serif SC","Noto Serif CJK SC",STSong,FangSong,KaiTi,serif;
   background-image:radial-gradient(ellipse 900px 620px at 50% 0, var(--lamp), transparent); background-repeat:no-repeat}
-.treehole .nav{font-family:Georgia,"Times New Roman",Times,serif}  /* the menu stays the same on every page */
-.treehole .blog-list{max-width:720px; margin:0 auto}
-.treehole .column-tabs{margin-top:0}
+/* the menu, Blog heading and tabs look and sit the same as on Posts, so nothing jumps between the two */
+.treehole .nav, .treehole .blog-list > h1, .treehole .blog-list > .desc, .treehole .column-tabs{font-family:Georgia,"Times New Roman",Times,serif}
 .treehole .column-tabs a[aria-current="page"]{border-bottom-color:var(--glow)}
 .blog-list .empty{color:var(--muted); margin-top:24px}
 
 /* list page: heading beside the hollow, then one short row per entry */
 .hollow{display:grid; grid-template-columns:minmax(0,1fr) 120px; gap:64px; align-items:end; margin:44px 0 40px}
-.hollow h1{margin:0 0 14px; line-height:1.2}
-.column-intro{margin:0; color:var(--muted); font-size:16px; line-height:1.8}
+.hollow h2{font-size:30px; margin:0 0 12px; line-height:1.2}
+.column-intro{max-width:640px; margin:0; color:var(--muted); font-size:16px; line-height:1.8}
 .hollow-art{display:block; width:120px; height:120px}
 .ring{fill:none; stroke:var(--ring); stroke-width:3}
 .ring-1{stroke-width:2; opacity:.55}
