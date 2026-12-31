@@ -1,10 +1,12 @@
 {% comment %}
-  Top of every Blog column (Posts, Tree Hole): the same heading and intro on each,
-  so a column reads as part of the Blog, with tabs to switch between columns.
+  Top of every Blog column: tabs to switch between columns. Posts also gets the Blog
+  heading here; Tree Hole has its own look, so treehole.html writes its own heading.
   Use: {% include blog-header.html current="posts" %} or current="treehole".
 {% endcomment %}
+{% unless include.current == "treehole" %}
 <h1>Blog</h1>
 <p class="desc">Notes on math, data, and whatever else catches my eye.</p>
+{% endunless %}
 <nav class="column-tabs" aria-label="Blog columns">
   <a href="{{ '/blog/' | relative_url }}"{% if include.current == 'posts' %} aria-current="page"{% endif %}>Posts</a>
   <a href="{{ '/blog/treehole/' | relative_url }}"{% if include.current == 'treehole' %} aria-current="page"{% endif %}>Tree Hole</a>

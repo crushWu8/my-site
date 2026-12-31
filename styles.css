@@ -255,15 +255,76 @@ h1{font-size:42px; font-weight:700; margin:0 0 22px}
 .column-tabs a:hover{color:var(--text-strong); text-decoration:none}
 .column-tabs a[aria-current="page"]{color:var(--text-strong); border-bottom-color:var(--text-strong)}
 
-/* ===== Tree Hole ===== */
-.column-intro{max-width:760px; margin:26px 0 0; padding-left:16px; border-left:2px solid var(--border-hover);
-  color:var(--muted); font-size:15px; line-height:1.75}
+/* ===== Tree Hole =====
+   Only pages with class="treehole" on <html> (set in _layouts/default.html) get these colours:
+   dark wood and a street lamp at night, unbleached paper by day. The rest of the site keeps its own. */
+:root.treehole{
+  --bg:#14110f; --text:#d6cbc1; --text-strong:#ded4ca; --muted:#9a8d83; --link:#ded4ca;
+  --border:#2b231d; --border-hover:#4a3a2d; --code-bg:#211b17;
+  --nav-bg:rgba(20,17,15,.75); --nav-border:rgba(212,155,91,.16);
+  --glow:#d49b5b; --lamp:rgba(200,146,74,.09);
+  --ring:#40332a; --hole-top:#120f0d; --hole-bottom:#3a2a1a; --hole-light:#c8924a;
+}
+:root.treehole[data-theme="light"]{
+  --bg:#f5efeb; --text:#2d2520; --text-strong:#2d2520; --muted:#72655b; --link:#2d2520;
+  --border:#e4d9ce; --border-hover:#cdbba9; --code-bg:#ebe1d8;
+  --nav-bg:rgba(245,239,235,.82); --nav-border:rgba(158,88,40,.14);
+  --glow:#9e5828; --lamp:rgba(158,88,40,.08);
+  --ring:#e2d6c7; --hole-top:#4a3528; --hole-bottom:#7a5638; --hole-light:#f0b878;
+}
+.treehole body{font-family:Baskerville,Georgia,"Songti SC","Source Han Serif SC","Noto Serif CJK SC",STSong,FangSong,KaiTi,serif;
+  background-image:radial-gradient(ellipse 900px 620px at 50% 0, var(--lamp), transparent); background-repeat:no-repeat}
+.treehole .nav{font-family:Georgia,"Times New Roman",Times,serif}  /* the menu stays the same on every page */
+.treehole .blog-list{max-width:720px; margin:0 auto}
+.treehole .column-tabs{margin-top:0}
+.treehole .column-tabs a[aria-current="page"]{border-bottom-color:var(--glow)}
 .blog-list .empty{color:var(--muted); margin-top:24px}
-.treehole-list{list-style:none; padding:0; margin:28px 0 0; display:grid; gap:18px; max-width:760px}
-.treehole-item{background:var(--card); border:1px solid var(--border); border-radius:14px; padding:20px 24px 6px}
-.treehole-item time{display:block; color:var(--muted); font-size:14px; margin-bottom:4px}
-.treehole-item h2{font-size:20px; font-weight:600; margin:0 0 10px}
-.treehole-item .post-content{font-size:16px; line-height:1.75}
+
+/* list page: heading beside the hollow, then one short row per entry */
+.hollow{display:grid; grid-template-columns:minmax(0,1fr) 120px; gap:64px; align-items:end; margin:44px 0 40px}
+.hollow h1{margin:0 0 14px; line-height:1.2}
+.column-intro{margin:0; color:var(--muted); font-size:16px; line-height:1.8}
+.hollow-art{display:block; width:120px; height:120px}
+.ring{fill:none; stroke:var(--ring); stroke-width:3}
+.ring-1{stroke-width:2; opacity:.55}
+.ring-2{opacity:.8}
+.ring-3{stroke-width:5}
+.depth-top{stop-color:var(--hole-top)}
+.depth-bottom{stop-color:var(--hole-bottom)}
+.light-core{stop-color:var(--hole-light); stop-opacity:.85}
+.light-edge{stop-color:var(--hole-light); stop-opacity:0}
+.treehole-list{list-style:none; padding:0; margin:0; border-top:1px solid var(--border)}
+.treehole-item{position:relative; display:grid; grid-template-columns:140px minmax(0,1fr); gap:20px; align-items:baseline;
+  padding:20px 0; border-bottom:1px solid var(--border)}
+.treehole-item time{color:var(--muted); font-size:14px}
+.treehole-item h2{font-size:21px; font-weight:600; line-height:1.4; margin:0 0 4px}
+.treehole-item h2 a:hover{text-decoration:none}
+.treehole-item h2 a::after{content:""; position:absolute; inset:0}  /* the whole row is the link */
+.treehole-item:hover h2 a{color:var(--glow)}
+.treehole-item .whisper{margin:0; color:var(--muted); font-size:15px; line-height:1.7; letter-spacing:.02em;
+  overflow:hidden; white-space:nowrap; text-overflow:ellipsis}
+
+/* reading page: a narrow column, closed with a dab of mud */
+.treehole .post{max-width:580px; margin:0 auto}
+.treehole .post-header{margin-bottom:40px}
+.treehole .post-header h1{font-size:36px; line-height:1.35}
+.treehole .post-content{font-size:17px; line-height:2}
+.treehole .post-content p{margin-bottom:22px}
+.treehole .post-content hr{border:0; width:56px; height:1px; margin:44px auto; background:var(--border-hover)}
+.treehole .post-content::after{content:""; display:block; width:9px; height:9px; margin:52px auto 0; border-radius:50%;
+  background:var(--glow); opacity:.7}
+@media (max-width:640px){
+  .hollow{display:block; margin:30px 0 32px}
+  .hollow-art{width:56px; height:56px; margin-top:22px}
+  .treehole-item{display:block; padding:18px 0}
+  .treehole-item time{display:block; margin-bottom:2px}
+  .treehole .post-header h1{font-size:30px}
+}
+@media (prefers-reduced-motion:no-preference){
+  .treehole-item h2 a{transition:color .3s ease}
+  .hollow-lit{animation:hollow-breathe 7s ease-in-out infinite}
+}
+@keyframes hollow-breathe{50%{opacity:.6}}
 
 /* ===== Accessibility helper ===== */
 .sr-only{
