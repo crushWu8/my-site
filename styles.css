@@ -309,7 +309,7 @@ h1{font-size:42px; font-weight:700; margin:0 0 22px}
 .treehole .post-header h1{font-size:36px; line-height:1.35}
 .treehole .post-content{font-size:17px; line-height:2}
 .treehole .post-content p{margin-bottom:22px}
-.treehole .post-content hr{border:0; width:56px; height:1px; margin:44px auto; background:var(--border-hover)}
+.treehole .post-content hr{border:0; width:5px; height:5px; margin:76px auto; border-radius:50%; background:var(--border-hover)}  /* a pause, not a line */
 .treehole .post-content::after{content:""; display:block; width:9px; height:9px; margin:52px auto 0; border-radius:50%;
   background:var(--glow); opacity:.7}
 @media (max-width:640px){
