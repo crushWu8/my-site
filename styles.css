@@ -355,6 +355,26 @@ h1{font-size:42px; font-weight:700; margin:0 0 22px}
 .inbox-text{margin:0 0 12px; white-space:pre-wrap; overflow-wrap:anywhere; line-height:1.8; color:var(--text-strong)}
 .inbox-meta{margin:0; color:var(--muted); font-size:14px}
 .inbox-delete, .inbox-forget{min-height:40px; padding:0; border:0; background:none; color:var(--muted); font:inherit; font-size:14px; text-decoration:underline; cursor:pointer}
+/* replies: written on the owner's page, read by whoever left the note */
+.inbox-reply, .mine-reply{border-left:2px solid var(--glow); padding-left:16px}
+.inbox-reply{margin:18px 0 6px}
+.inbox-reply .inbox-text{margin-bottom:6px}
+.inbox-write{margin:16px 0 6px}
+.inbox-write textarea{display:block; box-sizing:border-box; width:100%; margin-bottom:12px; padding:10px 12px; border:1px solid var(--border-hover); border-radius:3px; background:transparent; color:var(--text-strong); font:inherit; font-size:16px; line-height:1.7; resize:vertical}
+.inbox-send{height:40px; margin-right:16px; padding:0 18px; border:1px solid var(--glow); border-radius:20px; background:none; color:var(--link); font:inherit; font-size:15px; cursor:pointer}
+.inbox-send:hover{background:var(--glow); color:var(--bg)}
+.inbox-send:disabled{opacity:.5; cursor:default}
+.inbox-delete{margin-right:18px}
+.mine{margin-bottom:56px; scroll-margin-top:90px}
+.treehole .mine h2{margin:0 0 18px; font-size:19px; line-height:1.6}
+.mine ol{list-style:none; margin:0; padding:0}
+.mine li{margin-bottom:26px}
+.mine p{margin:0; white-space:pre-wrap; overflow-wrap:anywhere; line-height:1.8}
+.mine .mine-who{margin:10px 0 4px; color:var(--muted); font-size:14px}
+.mine-reply{color:var(--text-strong)}
+.mine-forget{min-height:40px; padding:0; border:0; background:none; color:var(--muted); font:inherit; font-size:14px; text-decoration:underline; cursor:pointer}
+.reply-news{position:fixed; left:50%; bottom:24px; translate:-50% 0; z-index:20; padding:10px 20px; border:1px solid var(--glow); border-radius:22px; background:var(--card-paper); color:var(--link); font-size:15px; text-decoration:none; white-space:nowrap; box-shadow:0 8px 24px rgba(0,0,0,.2)}
+.reply-news[hidden], .inbox-write[hidden]{display:none}
 /* inside the Tree Hole, a card's title travels to the top of its entry and back */
 .postcard.on h3, .treehole .post-header h1{view-transition-name:entry-title; width:fit-content}
 ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*){animation-duration:.7s}

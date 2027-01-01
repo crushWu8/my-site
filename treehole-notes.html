@@ -28,9 +28,37 @@ permalink: /blog/treehole/notes/
   var KEY = 'treeholeKey', $ = function(q){ return document.querySelector(q); };
   var ask = $('.inbox-key'), status = $('.inbox-status'), list = $('.inbox-list'), forget = $('.inbox-forget'), key = null;
   try { key = localStorage.getItem(KEY); } catch(e){}
-  function api(path, method){ return statsFetch(path, { method: method || 'GET', headers: { Authorization: 'Bearer ' + key } }); }
+  function api(path, method, body){ return statsFetch(path, { method: method || 'GET', headers: { Authorization: 'Bearer ' + key }, body: body && JSON.stringify(body) }); }
   function el(tag, cls, text){ var x = document.createElement(tag); x.className = cls; x.textContent = text; return x; }  // textContent: a note can never run as code
   function locked(msg){ ask.hidden = false; forget.hidden = true; list.textContent = ''; status.textContent = msg || ''; }
+
+  // The reply under a note: shown if there is one, and written or changed in place. The writer sees it
+  // on their next visit to the entry, in the browser they wrote from.
+  function replies(li, n){
+    var shown = el('div', 'inbox-reply', ''), open = el('button', 'inbox-delete', ''), form = el('form', 'inbox-write', '');
+    var text = document.createElement('textarea'), send = el('button', 'inbox-send', 'Send reply'), cancel = el('button', 'inbox-delete', 'Cancel'), said = el('p', 'inbox-meta', '');
+    text.rows = 3; text.maxLength = 2000; text.setAttribute('aria-label', 'Your reply');
+    open.type = cancel.type = 'button'; said.setAttribute('role', 'status');
+    [text, send, cancel].forEach(function(x){ form.appendChild(x); });
+    function show(){
+      shown.textContent = ''; shown.hidden = !n.reply; form.hidden = true; open.hidden = false;
+      open.textContent = n.reply ? 'Edit reply' : 'Reply';
+      if (n.reply) { shown.appendChild(el('p', 'inbox-text', n.reply)); shown.appendChild(el('p', 'inbox-meta', 'You · ' + new Date(n.replied).toLocaleString())); }
+    }
+    open.onclick = function(){ text.value = n.reply || ''; said.textContent = n.reply ? 'To take the reply back, clear it and send.' : ''; form.hidden = false; open.hidden = true; text.focus(); };
+    cancel.onclick = function(){ said.textContent = ''; show(); };
+    form.onsubmit = function(e){
+      e.preventDefault();
+      if (send.disabled || (!text.value.trim() && !n.reply)) return;
+      send.disabled = true; said.textContent = 'Sending…';
+      api('/api/notes', 'PUT', { id: n.id, reply: text.value }).then(function(r){ if (!r.ok) throw r.status; return r.json(); })
+        .then(function(d){ n.reply = d.reply; n.replied = d.replied; said.textContent = d.reply ? 'Sent. They\u2019ll see it when they come back.' : 'Reply taken back.'; show(); })
+        .catch(function(){ said.textContent = 'Couldn\u2019t send it. Your reply is still here, so please try again.'; })
+        .then(function(){ send.disabled = false; });
+    };
+    show();
+    [shown, form, said, open].forEach(function(x){ li.appendChild(x); });
+  }
 
   function load(){
     status.textContent = 'Opening…';
@@ -45,6 +73,7 @@ permalink: /blog/treehole/notes/
           var li = el('li', 'inbox-note', ''), del = el('button', 'inbox-delete', 'Delete');
           li.appendChild(el('p', 'inbox-text', n.text));
           li.appendChild(el('p', 'inbox-meta', [n.name || 'Someone', n.title, new Date(n.time).toLocaleString()].filter(Boolean).join(' · ')));
+          replies(li, n);
           del.type = 'button';
           del.onclick = function(){
             if (!confirm('Delete this note for good?')) return;

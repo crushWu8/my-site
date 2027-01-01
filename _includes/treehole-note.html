@@ -1,8 +1,15 @@
 {% comment %}
   A note to leave under a Tree Hole entry. Only the site owner can read it (/blog/treehole/notes/).
   Stored by the site-stats repo (POST /api/notes). The wording follows the language being read.
+  The browser remembers the ids of the notes written in it (localStorage "treeholeNotes"), so on a later visit the writer
+  finds those notes here, with the owner's replies. No other browser can see them.
 {% endcomment %}
 <section class="note-box">
+  <div class="mine" id="my-notes" hidden>
+    <h2 data-say="mine"></h2>
+    <ol></ol>
+    <button type="button" class="mine-forget" data-say="forget"></button>
+  </div>
   <form class="note" data-entry="{{ page.url }}" data-title="{{ page.title | escape }}">
     <label class="note-ask" for="note-text" data-say="ask"></label>
     <p class="note-hint" id="note-hint" data-say="hint"></p>
@@ -15,19 +22,23 @@
   </form>
   <p class="note-done" tabindex="-1" data-say="done" hidden></p>
 </section>
+<a class="reply-news" href="#my-notes" data-say="news" hidden></a>
 <script>
 (function(){
   var WORDS = {
     zh: { ask: '读到这里，想说点什么吗？', hint: '写不写都可以。只有我会看到。', who: '你是谁（可以不填）', send: '放进树洞', sending: '正在放进去…',
-      done: '封好了。谢谢你，我会看到的。', fail: '没放进去，你写的还在，请再试一次。', many: '写得有点多啦，过一个小时再来吧。' },
+      done: '封好了。谢谢你，我会看到的。如果我回了你，用这个浏览器再来这里，就能看到。',
+      mine: '你留在这里的话', me: '我的回复', wait: '还没有回复。', news: '你的留言有回复了', forget: '不在这个浏览器里显示了', sure: '以后在这里就看不到这些留言和回复了。确定吗？', fail: '没放进去，你写的还在，请再试一次。', many: '写得有点多啦，过一个小时再来吧。' },
     en: { ask: 'Anything you\u2019d like to say?', hint: 'Only if you feel like it. I\u2019m the only one who will see it.', who: 'Your name (optional)', send: 'Leave it in the hollow', sending: 'Leaving it…',
-      done: 'Sealed. Thank you, I\u2019ll read it.', fail: 'That didn\u2019t go through. Your note is still here, so please try again.', many: 'That\u2019s a lot of notes. Please come back in an hour.' }
+      done: 'Sealed. Thank you, I\u2019ll read it. If I write back, you\u2019ll find my reply here, in this same browser.',
+      mine: 'What you left here', me: 'My reply', wait: 'No reply yet.', news: 'There\u2019s a reply to your note', forget: 'Stop showing these in this browser', sure: 'You won\u2019t be able to see these notes or replies here again. Are you sure?', fail: 'That didn\u2019t go through. Your note is still here, so please try again.', many: 'That\u2019s a lot of notes. Please come back in an hour.' }
   };
-  var box = document.querySelector('.note-box'), words;
+  var box = document.querySelector('.note-box'), news = document.querySelector('.reply-news'), words;
   function speak(){
     var l = {% if page.title_en %}document.documentElement.dataset.lang{% else %}/[\u4e00-\u9fff]/.test({{ page.title | jsonify }}) ? 'zh' : 'en'{% endif %};
     words = WORDS[l]; box.lang = l === 'zh' ? 'zh-CN' : 'en';
-    box.querySelectorAll('[data-say]').forEach(function(x){ x.textContent = words[x.dataset.say]; });
+    news.lang = box.lang;
+    [news].concat([].slice.call(box.querySelectorAll('[data-say]'))).forEach(function(x){ x.textContent = words[x.dataset.say]; });
     var who = box.querySelector('input'); who.placeholder = words.who; who.setAttribute('aria-label', words.who);
     box.querySelector('.note-status').textContent = '';
   }
@@ -44,9 +55,51 @@
     status.textContent = words.sending;
     statsFetch('/api/notes', { method: 'POST', headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ id: id, text: text, name: form.elements.name.value, entry: form.dataset.entry, title: form.dataset.title }) })
-    .then(function(r){ if (!r.ok) throw r.status; sealed(); })
+    .then(function(r){ if (!r.ok) throw r.status; remember(id); sealed(); })
     .catch(function(err){ btn.disabled = false; status.textContent = err === 429 ? words.many : words.fail; });
   });
+
+  // ---- the writer's own notes, and the replies to them ----
+  var KEPT = 'treeholeNotes', ENTRY = form.dataset.entry, mine = box.querySelector('.mine');
+  function kept(){ try { return JSON.parse(localStorage.getItem(KEPT)) || []; } catch(e){ return []; } }  // [{ id, entry, seen }]
+  function keep(list){ try { localStorage.setItem(KEPT, JSON.stringify(list)); } catch(e){} }
+  function remember(id){ if (!kept().some(function(n){ return n.id === id; })) keep(kept().concat({ id: id, entry: ENTRY, seen: 0 })); }
+  function here(n){ return n.entry === ENTRY; }
+  function line(parent, cls, text, say){
+    var p = document.createElement('p');
+    p.className = cls; p.textContent = text;  // textContent: a note can never run as code
+    if (say) p.dataset.say = say;
+    parent.appendChild(p);
+  }
+  var ids = kept().filter(here).slice(-30);
+  if (ids.length) statsFetch('/api/notes/mine', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ids: ids.map(function(n){ return n.id; }) }) })
+    .then(function(r){ return r.ok ? r.json() : { notes: [] }; }).then(function(d){
+      if (!d.notes.length) return;
+      var fresh = false;
+      d.notes.sort(function(a, b){ return a.time - b.time; }).forEach(function(n){
+        var li = document.createElement('li'), k = ids.filter(function(x){ return x.id === n.id; })[0];
+        line(li, 'mine-text', n.text);
+        if (n.reply) { line(li, 'mine-who', words.me, 'me'); line(li, 'mine-reply', n.reply); } else line(li, 'mine-who', words.wait, 'wait');
+        if (n.reply && n.replied > (k.seen || 0)) fresh = true;
+        mine.querySelector('ol').appendChild(li);
+      });
+      mine.hidden = false;
+      if (!fresh) return;
+      news.hidden = false;
+      // once the replies have been on screen they are no longer news
+      var watch = new IntersectionObserver(function(seen){
+        if (!seen.some(function(x){ return x.isIntersecting; })) return;
+        watch.disconnect(); news.hidden = true;
+        keep(kept().map(function(x){ d.notes.forEach(function(n){ if (n.id === x.id && n.replied) x.seen = n.replied; }); return x; }));
+      });
+      mine.querySelectorAll('.mine-reply').forEach(function(x){ watch.observe(x); });
+    }).catch(function(){});
+  mine.querySelector('.mine-forget').onclick = function(){
+    if (!confirm(words.sure)) return;
+    keep(kept().filter(function(n){ return !here(n); }));
+    mine.hidden = true; news.hidden = true;
+  };
+
   // the note folds up and drops into the hollow
   function sealed(){
     var done = document.querySelector('.note-done');
