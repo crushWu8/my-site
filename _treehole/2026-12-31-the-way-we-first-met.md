@@ -1,6 +1,6 @@
 ---
 title: 像当初见面那样
-title_en: The Way We First Met
+title_en: As We Said Hello
 whisper: 有些时候，告别是无声的。
 whisper_en: Sometimes, goodbyes are silent.
 image: /image/treehole/the-way-we-first-met.jpg
@@ -216,8 +216,8 @@ But now that we are about to part, perhaps I can still let go, and make peace wi
 
 Well, it is time to say goodbye to my 2026.
 
-How do we say goodbye?
+How can we say goodbye?
 
-The way we first met.
+As we said hello.
 
 </div>
