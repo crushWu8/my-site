@@ -9,29 +9,43 @@ column: treehole
 <main class="wrap">
   <section class="blog-list">
     {% include blog-header.html current="treehole" %}
-    <header class="hollow">
+    {% assign entries = site.treehole | sort: "date" | reverse %}
+    <div class="hollow">
+      <figure class="hollow-figure">
+        {% include treehole-art.html %}
+        <figcaption>One ring for every entry.</figcaption>
+      </figure>
       <div>
         <h2>Tree Hole</h2>
         <p class="column-intro">In Wong Kar-wai's <em>In the Mood for Love</em>, there is an old custom: if you have a secret you can't tell anyone, you climb a mountain, find a tree, carve a hole in it, whisper the secret inside, and seal it with mud. This is my tree hole, for small thoughts, passing moods, and things I just need to say out loud.</p>
-      </div>
-      {% include treehole-art.html %}
-    </header>
 
-    {% assign entries = site.treehole | sort: "date" | reverse %}
-    {% if entries.size > 0 %}
-      <ol class="treehole-list">
-        {% for entry in entries %}
+        {% if entries.size > 0 %}
+        <ol class="treehole-list">
+          {% for entry in entries %}
           <li class="treehole-item">
+            <h3><a href="{{ entry.url | relative_url }}">{{ entry.title }}</a></h3>
+            {% comment %} "whisper" in the entry's front matter is the line shown here; without it, the opening words are. {% endcomment %}
+            {% assign opening = entry.content | strip_html | normalize_whitespace | truncate: 60, "…" %}
+            <p class="whisper">{{ entry.whisper | default: opening }}</p>
             <time datetime="{{ entry.date | date_to_xmlschema }}">{{ entry.date | date: "%B %-d, %Y" }}</time>
-            <div>
-              <h2><a href="{{ entry.url | relative_url }}">{{ entry.title }}</a></h2>
-              <p class="whisper">{{ entry.content | strip_html | normalize_whitespace | truncate: 200, "…" }}</p>
-            </div>
           </li>
-        {% endfor %}
-      </ol>
-    {% else %}
-      <p class="empty">Nothing whispered here yet.</p>
-    {% endif %}
+          {% endfor %}
+        </ol>
+        {% else %}
+        <p class="empty">Nothing whispered here yet.</p>
+        {% endif %}
+      </div>
+    </div>
   </section>
 </main>
+<script>
+// Pointing at an entry lights the ring it left on the tree.
+(function(){
+  var rings = document.querySelectorAll('[data-ring]');
+  document.querySelectorAll('.treehole-item').forEach(function(item, i){
+    function lit(on){ return function(){ rings[i].classList.toggle('lit', on); }; }
+    item.addEventListener('mouseenter', lit(true)); item.addEventListener('mouseleave', lit(false));
+    item.addEventListener('focusin', lit(true)); item.addEventListener('focusout', lit(false));
+  });
+})();
+</script>

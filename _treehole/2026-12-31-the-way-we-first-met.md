@@ -1,5 +1,6 @@
 ---
 title: 像当初见面那样
+whisper: 有些时候，告别是无声的。
 ---
 
 <div lang="zh-CN" markdown="1">

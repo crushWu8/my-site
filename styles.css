@@ -279,51 +279,58 @@ h1{font-size:42px; font-weight:700; margin:0 0 22px}
 .treehole .column-tabs a[aria-current="page"]{border-bottom-color:var(--glow)}
 .blog-list .empty{color:var(--muted); margin-top:24px}
 
-/* list page: heading beside the hollow, then one short row per entry */
-.hollow{display:grid; grid-template-columns:minmax(0,1fr) 120px; gap:64px; align-items:end; margin:44px 0 40px}
-.hollow h2{font-size:30px; margin:0 0 12px; line-height:1.2}
-.column-intro{max-width:640px; margin:0; color:var(--muted); font-size:16px; line-height:1.8}
-.hollow-art{display:block; width:120px; height:120px}
-.ring{fill:none; stroke:var(--ring); stroke-width:3}
-.ring-1{stroke-width:2; opacity:.55}
-.ring-2{opacity:.8}
-.ring-3{stroke-width:5}
+/* list page: the hollow stays beside the entries; each entry is its title and one line from it */
+.hollow{display:grid; grid-template-columns:300px minmax(0,1fr); gap:88px; align-items:start; margin-top:52px}
+.hollow-figure{position:sticky; top:96px; margin:0; text-align:center}
+.hollow-figure figcaption{margin-top:6px; color:var(--muted); font-size:14px; font-style:italic}
+.hollow-art{display:block; width:100%; height:auto}
+.hollow h2{font-size:32px; margin:0 0 12px; line-height:1.2}
+.column-intro{max-width:600px; margin:0; color:var(--muted); font-size:16px; line-height:1.8}
+.ring{fill:none; stroke:var(--ring); stroke-width:2.5; transition:stroke .5s ease}
+.ring.lit{stroke:var(--glow)}
 .depth-top{stop-color:var(--hole-top)}
 .depth-bottom{stop-color:var(--hole-bottom)}
 .light-core{stop-color:var(--hole-light); stop-opacity:.85}
 .light-edge{stop-color:var(--hole-light); stop-opacity:0}
-.treehole-list{list-style:none; padding:0; margin:0; border-top:1px solid var(--border)}
-.treehole-item{position:relative; display:grid; grid-template-columns:140px minmax(0,1fr); gap:20px; align-items:baseline;
-  padding:20px 0; border-bottom:1px solid var(--border)}
+.halo-core{stop-color:var(--hole-light); stop-opacity:.13}
+.treehole-list{list-style:none; padding:0; margin:44px 0 0}
+.treehole-item{position:relative; padding:26px 0; border-top:1px solid var(--border)}
+.treehole-item h3{font-size:26px; font-weight:600; line-height:1.4; margin:0 0 6px}
+.treehole-item h3 a{transition:color .3s ease}
+.treehole-item h3 a:hover{text-decoration:none}
+.treehole-item h3 a::after{content:""; position:absolute; inset:0}  /* the whole row is the link */
+.treehole-item:hover h3 a{color:var(--glow)}
+.treehole-item .whisper{margin:0 0 10px; color:var(--text); font-size:17px; line-height:1.8}
 .treehole-item time{color:var(--muted); font-size:14px}
-.treehole-item h2{font-size:21px; font-weight:600; line-height:1.4; margin:0 0 4px}
-.treehole-item h2 a:hover{text-decoration:none}
-.treehole-item h2 a::after{content:""; position:absolute; inset:0}  /* the whole row is the link */
-.treehole-item:hover h2 a{color:var(--glow)}
-.treehole-item .whisper{margin:0; color:var(--muted); font-size:15px; line-height:1.7; letter-spacing:.02em;
-  overflow:hidden; white-space:nowrap; text-overflow:ellipsis}
 
-/* reading page: a narrow column, closed with a dab of mud */
-.treehole .post{max-width:580px; margin:0 auto}
-.treehole .post-header{margin-bottom:40px}
-.treehole .post-header h1{font-size:36px; line-height:1.35}
+/* reading page: the title alone first, then a narrow column, closed with a dab of mud */
+.treehole .post{max-width:580px; margin:0 auto; padding-bottom:16vh}
+.treehole .post-header{min-height:58vh; min-height:58svh; margin:0 0 24px; display:flex; flex-direction:column; justify-content:center; text-align:center}
+.treehole .post-header h1{font-size:40px; line-height:1.35; margin:14px 0}
 .treehole .post-content{font-size:17px; line-height:2}
 .treehole .post-content p{margin-bottom:22px}
 .treehole .post-content hr{border:0; width:5px; height:5px; margin:76px auto; border-radius:50%; background:var(--border-hover)}  /* a pause, not a line */
 .treehole .post-content::after{content:""; display:block; width:9px; height:9px; margin:52px auto 0; border-radius:50%;
   background:var(--glow); opacity:.7}
-@media (max-width:640px){
-  .hollow{display:block; margin:30px 0 32px}
-  .hollow-art{width:56px; height:56px; margin-top:22px}
-  .treehole-item{display:block; padding:18px 0}
-  .treehole-item time{display:block; margin-bottom:2px}
-  .treehole .post-header h1{font-size:30px}
+/* the menu stays at the top of the page, so nothing floats over the words */
+.treehole:has(.post) .nav{position:absolute}
+@media (max-width:900px){
+  .hollow{grid-template-columns:1fr; gap:28px; margin-top:34px}
+  .hollow-figure{position:static; width:200px; margin:0 auto}
+  .treehole-item h3{font-size:23px}
+  .treehole .post-header{min-height:46vh; min-height:46svh}
+  .treehole .post-header h1{font-size:32px}
 }
 @media (prefers-reduced-motion:no-preference){
-  .treehole-item h2 a{transition:color .3s ease}
   .hollow-lit{animation:hollow-breathe 7s ease-in-out infinite}
+  /* reading by lamplight: paragraphs come up as they reach the lit part of the window and dim as they leave.
+     Browsers without scroll-driven animations simply show plain text. */
+  @supports (animation-timeline:view()){
+    .treehole .post-content p{animation:lamplight linear both; animation-timeline:view()}
+  }
 }
 @keyframes hollow-breathe{50%{opacity:.6}}
+@keyframes lamplight{0%{opacity:.3} 18%{opacity:1} 86%{opacity:1} 100%{opacity:.3}}
 
 /* ===== Accessibility helper ===== */
 .sr-only{

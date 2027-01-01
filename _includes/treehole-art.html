@@ -1,5 +1,11 @@
-{% comment %} The hollow at the top of the Tree Hole page: growth rings around a hole with a faint light left inside. Colours come from the Tree Hole block in styles.css. {% endcomment %}
-<svg class="hollow-art" width="120" height="120" fill="none" viewBox="0 0 120 120" aria-hidden="true" focusable="false">
+{% comment %}
+  The hollow on the Tree Hole page. Like a tree, it grows: every entry adds one ring, the newest outermost.
+  Needs "entries" (newest first). Colours come from the Tree Hole block in styles.css.
+{% endcomment %}
+{% assign n = entries.size %}
+{% assign step = 88.0 | divided_by: n %}
+{% if step > 20 %}{% assign step = 20 %}{% endif %}
+<svg class="hollow-art" width="300" height="360" fill="none" viewBox="0 0 300 360" aria-hidden="true" focusable="false">
   <defs>
     <linearGradient id="hollow-depth" x1="0" y1="0" x2="0" y2="1">
       <stop class="depth-top" offset="0"/><stop class="depth-bottom" offset="1"/>
@@ -7,10 +13,17 @@
     <radialGradient id="hollow-light" cx="50%" cy="78%" r="55%">
       <stop class="light-core" offset="0"/><stop class="light-edge" offset="1"/>
     </radialGradient>
+    <radialGradient id="hollow-halo">
+      <stop class="halo-core" offset=".2"/><stop class="light-edge" offset="1"/>
+    </radialGradient>
   </defs>
-  <path class="ring ring-1" d="M61 3 C88 4 107 27 108 58 C109 91 90 116 60 117 C29 117 11 92 12 60 C13 28 33 3 61 3 Z"/>
-  <path class="ring ring-2" d="M60 13 C82 13 97 33 98 59 C98 87 82 107 59 107 C35 107 21 86 22 60 C22 34 38 12 60 13 Z"/>
-  <path class="ring ring-3" d="M61 23 C78 24 88 40 88 60 C88 81 77 97 60 97 C42 98 32 80 32 60 C32 39 44 22 61 23 Z"/>
-  <path fill="url(#hollow-depth)" d="M60 33 C72 33 79 45 79 60 C79 76 72 87 60 87 C48 87 41 75 41 60 C41 45 48 33 60 33 Z"/>
-  <path class="hollow-lit" fill="url(#hollow-light)" d="M60 33 C72 33 79 45 79 60 C79 76 72 87 60 87 C48 87 41 75 41 60 C41 45 48 33 60 33 Z"/>
+  <ellipse cx="150" cy="184" rx="148" ry="174" fill="url(#hollow-halo)"/>
+  {% for entry in entries %}
+  {% assign rx = step | times: forloop.rindex | plus: 46 %}
+  {% assign ry = rx | times: 1.28 %}
+  {% assign tilt = forloop.rindex | times: 37 | modulo: 11 | minus: 5 %}
+  <ellipse class="ring" data-ring="{{ forloop.index0 }}" cx="150" cy="180" rx="{{ rx | round: 1 }}" ry="{{ ry | round: 1 }}" transform="rotate({{ tilt }} 150 180)"/>
+  {% endfor %}
+  <path fill="url(#hollow-depth)" d="M151 122 C176 122 192 149 192 181 C192 215 176 238 149 238 C123 238 108 214 108 180 C108 148 125 122 151 122 Z"/>
+  <path class="hollow-lit" fill="url(#hollow-light)" d="M151 122 C176 122 192 149 192 181 C192 215 176 238 149 238 C123 238 108 214 108 180 C108 148 125 122 151 122 Z"/>
 </svg>
