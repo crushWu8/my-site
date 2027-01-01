@@ -263,14 +263,12 @@ h1{font-size:42px; font-weight:700; margin:0 0 22px}
   --border:#2b231d; --border-hover:#4a3a2d; --code-bg:#211b17;
   --nav-bg:rgba(20,17,15,.75); --nav-border:rgba(212,155,91,.16);
   --card-paper:#1e1915; --glow:#d49b5b; --lamp:rgba(200,146,74,.09);
-  --ring:#40332a; --hole-top:#120f0d; --hole-bottom:#3a2a1a; --hole-light:#c8924a;
 }
 :root.treehole[data-theme="light"]{
   --bg:#f5efeb; --text:#2d2520; --text-strong:#2d2520; --muted:#72655b; --link:#2d2520;
   --border:#e4d9ce; --border-hover:#cdbba9; --code-bg:#ebe1d8;
   --nav-bg:rgba(245,239,235,.82); --nav-border:rgba(158,88,40,.14);
   --card-paper:#fffaf3; --glow:#9e5828; --lamp:rgba(158,88,40,.08);
-  --ring:#e2d6c7; --hole-top:#4a3528; --hole-bottom:#7a5638; --hole-light:#f0b878;
 }
 .treehole body{font-family:Baskerville,Georgia,"Songti SC","Source Han Serif SC","Noto Serif CJK SC",STSong,FangSong,KaiTi,serif;
   background-image:radial-gradient(ellipse 900px 620px at 50% 0, var(--lamp), transparent); background-repeat:no-repeat}
@@ -283,16 +281,19 @@ h1{font-size:42px; font-weight:700; margin:0 0 22px}
 .hollow{display:grid; grid-template-columns:300px minmax(0,1fr); gap:88px; align-items:start; margin-top:52px}
 .hollow-figure{position:sticky; top:96px; margin:0; text-align:center}
 .hollow-figure figcaption{margin-top:6px; color:var(--muted); font-size:14px; font-style:italic}
-.hollow-art{display:block; width:100%; height:auto}
+/* the hollow: wood grain in the colours of the page, a warm opening, one gold line for every entry */
+.hollow-art{position:relative; --grain:#b98a62; --gold:#f0b45f; --heart:rgba(240,170,84,.85)}
+[data-theme="light"] .hollow-art{--grain:#80502f; --gold:#c9741a; --heart:rgba(232,160,72,.8)}
+.hollow-art svg{position:relative; display:block; width:100%; height:auto; fill:none; stroke-linecap:round;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 26%,#000 74%,transparent),linear-gradient(transparent,#000 22%,#000 78%,transparent); -webkit-mask-composite:source-in;
+  mask-image:linear-gradient(90deg,transparent,#000 26%,#000 74%,transparent),linear-gradient(transparent,#000 22%,#000 78%,transparent); mask-composite:intersect}
+.grain{stroke:var(--grain)}
+.gold{stroke:var(--gold); stroke-width:1.9; transition:stroke-width .5s ease}
+.gold.lit{stroke-width:3.4}
+.hollow-glow{position:absolute; left:55%; top:55%; width:46%; aspect-ratio:1; translate:-50% -50%; border-radius:50%; opacity:.75;
+  background:radial-gradient(closest-side,var(--heart),transparent)}
 .hollow h2{font-size:32px; margin:0 0 12px; line-height:1.2}
 .column-intro{max-width:600px; margin:0; color:var(--muted); font-size:16px; line-height:1.8}
-.ring{fill:none; stroke:var(--ring); stroke-width:2.5; transition:stroke .5s ease}
-.ring.lit{stroke:var(--glow)}
-.depth-top{stop-color:var(--hole-top)}
-.depth-bottom{stop-color:var(--hole-bottom)}
-.light-core{stop-color:var(--hole-light); stop-opacity:.85}
-.light-edge{stop-color:var(--hole-light); stop-opacity:0}
-.halo-core{stop-color:var(--hole-light); stop-opacity:.13}
 /* entries as small picture cards, two to a row */
 .cards{list-style:none; display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,300px)); gap:24px; margin:16px 0 0; padding:0}
 .postcard{position:relative; overflow:hidden; border:1px solid var(--border-hover); border-radius:8px; background:var(--card-paper); transition:border-color .4s ease}
@@ -378,14 +379,14 @@ h1{font-size:42px; font-weight:700; margin:0 0 22px}
   .treehole .post-header h1{font-size:32px}
 }
 @media (prefers-reduced-motion:no-preference){
-  .hollow-lit{animation:hollow-breathe 7s ease-in-out infinite}
+  .hollow-glow{animation:hollow-breathe 7s ease-in-out infinite}
   /* reading by lamplight: paragraphs come up as they reach the lit part of the window and dim as they leave.
      Browsers without scroll-driven animations simply show plain text. */
   @supports (animation-timeline:view()){
     .treehole .post-content p{animation:lamplight linear both; animation-timeline:view()}
   }
 }
-@keyframes hollow-breathe{50%{opacity:.6}}
+@keyframes hollow-breathe{50%{opacity:1; transform:scale(1.12)}}
 @keyframes lamplight{0%{opacity:.3} 18%{opacity:1} 86%{opacity:1} 100%{opacity:.3}}
 
 /* ===== Accessibility helper ===== */

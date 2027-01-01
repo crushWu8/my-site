@@ -13,7 +13,7 @@ column: treehole
     <div class="hollow">
       <figure class="hollow-figure">
         {% include treehole-art.html %}
-        <figcaption>One ring for every entry.</figcaption>
+        <figcaption>One gold line for every entry.</figcaption>
       </figure>
       <div>
         <h2>Tree Hole</h2>
@@ -45,15 +45,15 @@ column: treehole
   </section>
 </main>
 <script>
-// Pointing at a card lights the ring it left on the tree. The card opened last keeps the class "on",
+// Pointing at a card brightens its line in the grain. The card opened last keeps the class "on",
 // so its title can travel to the top of the entry and back (view-transition-name in styles.css).
 (function(){
-  var rings = document.querySelectorAll('[data-ring]'), cards = [].slice.call(document.querySelectorAll('.postcard')), KEY = 'treeholeCard', last = null;
+  var lights = document.querySelectorAll('[data-light]'), cards = [].slice.call(document.querySelectorAll('.postcard')), KEY = 'treeholeCard', last = null;
   function link(c){ return c.querySelector('a').getAttribute('href'); }
   function mark(c){ cards.forEach(function(x){ x.classList.toggle('on', x === c); }); }
   try { last = sessionStorage.getItem(KEY); } catch(e){}
   cards.forEach(function(c, i){
-    function lit(on){ return function(){ rings[i].classList.toggle('lit', on); }; }
+    function lit(on){ return function(){ lights[i].classList.toggle('lit', on); }; }
     if (link(c) === last) mark(c);
     c.addEventListener('mouseenter', lit(true)); c.addEventListener('mouseleave', lit(false));
     c.addEventListener('focusin', lit(true)); c.addEventListener('focusout', lit(false));
