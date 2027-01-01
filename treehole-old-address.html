@@ -1,0 +1,17 @@
+---
+permalink: /blog/treehole/the-way-we-first-met/
+---
+{%- comment -%} "As We Said Hello" used to live at this address. Links already shared keep working. {%- endcomment -%}
+{%- assign new = '/blog/treehole/as-we-said-hello/' -%}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>As We Said Hello</title>
+  <link rel="canonical" href="{{ new | absolute_url }}">
+  <meta name="robots" content="noindex">
+  <script>location.replace('{{ new | relative_url }}' + location.search + location.hash);</script>
+  <meta http-equiv="refresh" content="0; url={{ new | relative_url }}">
+</head>
+<body><a href="{{ new | relative_url }}">As We Said Hello</a></body>
+</html>

@@ -284,7 +284,7 @@ h1{font-size:42px; font-weight:700; margin:0 0 22px}
 /* the hollow: wood grain in the colours of the page, a warm opening, one gold line for every entry */
 .hollow-art{position:relative; --grain:#b98a62; --gold:#f0b45f; --heart:rgba(240,170,84,.85)}
 [data-theme="light"] .hollow-art{--grain:#80502f; --gold:#c9741a; --heart:rgba(232,160,72,.8)}
-.hollow-art svg{position:relative; display:block; width:100%; height:auto; fill:none; stroke-linecap:round;
+.hollow-art svg, .hollow-art canvas{position:relative; display:block; width:100%; height:auto; fill:none; stroke-linecap:round;
   -webkit-mask-image:linear-gradient(90deg,transparent,#000 26%,#000 74%,transparent),linear-gradient(transparent,#000 22%,#000 78%,transparent); -webkit-mask-composite:source-in;
   mask-image:linear-gradient(90deg,transparent,#000 26%,#000 74%,transparent),linear-gradient(transparent,#000 22%,#000 78%,transparent); mask-composite:intersect}
 .grain{stroke:var(--grain)}
