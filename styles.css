@@ -328,6 +328,8 @@ h1{font-size:42px; font-weight:700; margin:0 0 22px}
 .song-bar::-moz-range-thumb{width:10px; height:10px; border:0; border-radius:50%; background:var(--glow)}
 .song-credit{margin:8px 0 0; color:var(--muted); font-size:12px; line-height:1.5}
 .notes-link{margin:24px 0 0; font-size:15px}
+.notes-link a{color:var(--muted)}
+.post-back + .notes-link{margin-top:12px; font-size:14px}
 
 /* a note left under an entry, and the owner's page of notes */
 .note-box{margin:88px 0 64px}

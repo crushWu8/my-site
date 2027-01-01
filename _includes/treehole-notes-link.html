@@ -1,0 +1,15 @@
+{% comment %}
+  The owner's way to the notes, on the Tree Hole page and under every entry. Everyone sees the link, but the page
+  behind it opens only with the key. In a browser that has the key saved, it also says how many notes there are.
+{% endcomment %}
+<p class="notes-link"><a href="{{ '/blog/treehole/notes/' | relative_url }}">Read my notes (owner only)</a></p>
+<script>
+(function(){
+  var key = null, a = document.querySelector('.notes-link a');
+  try { key = localStorage.getItem('treeholeKey'); } catch(e){}
+  if (!key) return;
+  a.textContent = 'Notes left for you';
+  statsFetch('/api/notes', { headers: { Authorization: 'Bearer ' + key } }).then(function(r){ return r.ok ? r.json() : null; })
+    .then(function(d){ if (d) a.textContent += ' (' + d.notes.length + (d.more ? '+' : '') + ')'; }).catch(function(){});
+})();
+</script>

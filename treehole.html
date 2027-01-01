@@ -39,7 +39,7 @@ column: treehole
         {% else %}
         <p class="empty">Nothing whispered here yet.</p>
         {% endif %}
-        <p class="notes-link" hidden><a href="{{ '/blog/treehole/notes/' | relative_url }}">Notes left for you</a></p>
+        {% include treehole-notes-link.html %}
       </div>
     </div>
   </section>
@@ -59,14 +59,5 @@ column: treehole
     c.addEventListener('focusin', lit(true)); c.addEventListener('focusout', lit(false));
     c.addEventListener('click', function(){ mark(c); try { sessionStorage.setItem(KEY, link(c)); } catch(e){} });
   });
-})();
-// Only in the owner's browser, where the key is saved: a way to the notes.
-(function(){
-  var key = null, p = document.querySelector('.notes-link');
-  try { key = localStorage.getItem('treeholeKey'); } catch(e){}
-  if (!key) return;
-  p.hidden = false;
-  statsFetch('/api/notes', { headers: { Authorization: 'Bearer ' + key } }).then(function(r){ return r.ok ? r.json() : null; })
-    .then(function(d){ if (d) p.firstChild.textContent += ' (' + d.notes.length + (d.more ? '+' : '') + ')'; }).catch(function(){});
 })();
 </script>
