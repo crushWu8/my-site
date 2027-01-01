@@ -1,9 +1,16 @@
 ---
 title: 像当初见面那样
+title_en: The Way We First Met
 whisper: 有些时候，告别是无声的。
+whisper_en: Sometimes, goodbyes are silent.
+image: /image/treehole/the-way-we-first-met.jpg
+image_alt: Two people waiting under a street lamp at dusk as a bus comes down the road
+music:
+  zh: {title: "那些花儿（吉他版）", by: 朴树, service: netease, id: 139392}
+  en: {title: The Night We Met, by: Lord Huron, service: youtube, id: KtlgYxa6BMU}
 ---
 
-<div lang="zh-CN" markdown="1">
+<div class="zh" lang="zh-CN" markdown="1">
 
 关于 2026 年，我早早就下定决心，要好好写一篇总结。可每次坐到电脑前，除了感慨这一年过得太快，脑海里竟是一片空白。2026 年对我来说是不平常的一年，发生了很多，又好像一切照常。
 
@@ -106,5 +113,111 @@ Advanced Writing 成了我本科生涯的最后一门课。我遇到了一位非
 我们怎么告别呢？
 
 像当初见面那样。
+
+</div>
+
+<div class="en" lang="en" markdown="1">
+
+I made up my mind early that I would write a proper summary of 2026. But every time I sat down at the computer, apart from marveling at how fast the year had gone, my mind was blank. 2026 was not an ordinary year for me. A lot happened, and yet everything seemed to go on as usual.
+
+This is the first year-end summary I have ever written, and the first entry in my tree hole. I am a rather lazy person, rather shallow, even a little childish, so I always thought of these summaries as going through the motions. Looking back on the past year, after all, won't change my future life in the slightest.
+
+(All year long I kept looking for change. I tried new surroundings, a new rhythm, a new way of living. But the baggage in my mind only got heavier as I added to it. I admit this was not the useful kind of addition, and I never learned the subtraction that should go with it, the kind that would let me face life, and the people around me, with more ease.)
+
+2026 went by in a hurry. Each time I picked up the pen and saw that it was already December, already winter, there was a moment when I thought I was still in January, still in Washington at the end of the cold. I was strolling along the National Mall, looking at the Capitol, wandering around the Lincoln Memorial. And in the blink of an eye, the year is about to leave me.
+
+It really is time to say goodbye, just as it was when we first met. When I first met 2026, I had no idea how much this year would mean to me.
+
+This year I reached the last semester of college. People are like that: only when a parting is close do we begin to treasure what we have, and beg time to slow down. So I went to see a professor, to talk about graduating.
+
+I felt I wasn't ready. I have always been someone who keeps doubting himself. Maybe I ask a lot of myself and want to be better, but that comes with never being satisfied with who I am. Over time it became a burden, and it took away my confidence. For the past few years I have kept looking for other people's approval and used it to tell myself I was all right. But whether I am any good or not, I don't know.
+
+I told the professor, "I'm not ready."
+
+One thing after another had worn my heart out, and saying those words took all the strength I had. And that was only the beginning of the year. Faced with the goodbye that was coming, how powerless I was.
+
+The professor told me that if I wasn't ready, "You can stay here."
+
+I don't know whether it was putting things off or running away, but I accepted, and the weight on my heart grew much lighter. I moved my courses to the fall semester to give myself some room. Maybe I treasured it all too much. Maybe I couldn't bear to let go. Or maybe I have just never wanted to say goodbye, not to college, and not to these four years in Boston.
+
+Over four years, Boston became my second home. I remember going home in my freshman year with my bags stuffed full, because I knew that Guangzhou was my real home. But as time went on, I had my own people in Boston, my own way of living, my own attitude toward life. This is where I began to be independent. I met many generous, kind people here who gave me endless chances to get things wrong. I suppose that is what friends are. I grew up here. I came to see and understand things in new ways, and I found the courage to step out the door and touch everything around me. Little by little, Boston became my home too.
+
+When I thought about college ending, and the countdown starting on everything here, I became anxious about what I had and what I would lose. I resisted leaving the life I knew, even though I kept telling myself to embrace the unknown. But the future is uncertain, and I am afraid of uncertainty.
+
+So this year I kept looking for stability. I am very grateful to Professor Lee. She gave me a chance to do research, and with it a stretch of fairly settled life. I could make my own schedule: which day to read papers, which day to work through formulas, which day to report to her. Everything moved along in good order.
+
+I wanted more chances to do research, so I applied to REUs. From the hope of January and February to the dejection of March and April, when the rejection letters came one after another, my mood was like a roller coaster. Slowly I began to ask what I was doing all this for. I was only chasing a moment of calm, a moment of stability, and choosing again and again to run away. That was when I felt that staying any longer had lost its meaning.
+
+The courses I had pushed to the fall, I moved to the summer.
+
+Advanced Writing became the last course of my college years. I had a very friendly teacher. He knew China well and had lived there, so we had a lot to talk about, and the mood in class was relaxed. I looked at the classmates around me. How young they were, only sophomores and juniors, with the time I envied so much. Their futures seemed more interesting than mine, and more certain. When I talked with them, I always felt I was looking at myself a year or two ago, full of hopes for the life ahead.
+
+The workload wasn't heavy, but whenever I had to write a reflection, I felt very heavy myself, because these were the last few assignments of my college years. I remember writing one line in a reflection: this is an ending, and also a new beginning.
+
+But I was still lost then. I hadn't found my direction yet.
+
+* * *
+
+My family are the people I care about most while I am overseas, and my strongest support. They are also the part I least know how to write. In 2026, as in every year before it, we spent far more time apart than together.
+
+At the beginning of this year, a relative of mine passed away. For a family, that is a very heavy blow. And I, a member of this family, could do nothing about it, and couldn't look after them any more than I did.
+
+I am not good at putting feelings into words. When people are crying, I tend to go silent, and I can't find anything to say that would comfort them or put their hearts at ease. I'm afraid this has caused misunderstandings. My family has always thought of me as a cold person, a person who doesn't care. Much of the time I don't know how to explain myself, or what to do to change that. All I can do is hope, in my heart, that they are all healthy and happy every day. That is probably all I have done for this family. Whenever I think of it, I blame myself for being so powerless.
+
+My parents are already retired. But I always wonder: why haven't they found their own rhythm yet? Why do they still have to worry about a child in his twenties? I blame myself for that. It is as if I had never learned to be independent, and also as if I had said goodbye to this home for good, long ago.
+
+Independence is a broad idea, and a deep one. At least with my parents, I have never felt that I became independent. Maybe I had closed myself off, or maybe I took independence to mean being able to be alone, learning loneliness and enjoying it. But that kind of independence slowly became a burden on them. They always wanted to be sure I was safe, to know what I was doing and what I was thinking, and I never told them anything. The independence I had in mind was not real independence. Looking back now, it was even a little childish.
+
+In the years since I left home, what I can do and what I can say have become less and less. I have come to care less and less about what happens at home. But every time I go back, I know that my father and mother are hoping for something. Just a chat after dinner. Just going out to the terrace to eat something we all like. And I didn't do even that.
+
+My parents' life and mine no longer seem to cross anywhere. But every time we say goodbye and I set off for the next place to strive, a string in my heart is plucked and the tears come. I suppose this is the tie Chinese people are born with.
+
+I don't like goodbyes. Even less do I want to see my family cry.
+
+Goodbyes are hurried. They were with the relative who left us, and they are with my parents. Every time someone is seen off, every time we part, it is like a sharp blade twisting in my chest, and the pain comes wave after wave.
+
+* * *
+
+My friends are the ones who spent the most time with me this year, and the ones I gave the most energy to. But I would say it was worth it.
+
+I am one of the few who still keep in regular touch with their high school classmates. They are scattered across many cities in America, and whenever there was a long break, or I happened to be free, I would fly out or find some other way to visit them. I treasured every time I got to see them.
+
+We have all gone our separate ways, each with our own rhythm and our own life in a different city. But whenever we start talking, we think of the days we used to spend together, and it is like going back, with nothing out of place. Listening to their different lives and the different ways they see life, I always come away with something. And then I see the places they live in: the coast of California, the mountains around Seattle, the endless plains and cornfields of Indiana, the bustle of New York, the solemnity of Washington, D.C. It is like opening a door onto the world.
+
+This year, life had already beaten my heart to pieces. I am so grateful that they were there to stitch it back together, bit by bit.
+
+But every time we meet, there comes a time to say goodbye. What I miss is not only these people, but also the time we spent together. I look forward to seeing them again, and I can't help asking: when will that be? Nobody knows. When I think of this I still feel powerless, still afraid of losing what I have.
+
+On my last night in Boston, a friend drove me to the airport. It was hard to park, so we said goodbye right where the car had stopped. As with every friend I have parted from at an airport, we hugged, patted each other on the back, and said take care. I suppose it means: in the days when I'm not around, I hope you eat well and drink well, and get through each day happy and healthy.
+
+There is also a girl who means a great deal to me.
+
+At the end of this year I traveled nearly two thousand kilometers to see her. It was a little absurd to go so far just to ask, in person, a question I had always wanted to ask. I suppose I felt that asking it face to face would give it more weight, and a better chance of the answer I wanted. This time, I really went.
+
+I thought I would be nervous, because she matters so much. But when I actually saw her, I wasn't. We have known each other for seven years, and that day we chatted the way we did in high school, about each other, about life, and nothing more. I wanted to win back the time when I hadn't been there with her, but I couldn't.
+
+She said, "How come nothing has changed?"
+
+I sank back into doubting myself and wearing myself down. Was I still that person who had never grown, never changed? In that moment of confusion, I never managed to ask the question.
+
+When we said goodbye at the bus stop, I didn't have the courage people have in movies, to stop the bus as it was leaving, walk up to her, and ask. That was when I realized that our lives might never cross again. The girl I had known for so long was about to be erased from the pages of my life as well.
+
+Sometimes, goodbyes are silent. We always hope to meet again, but will we really?
+
+* * *
+
+And now these are the last moments of 2026. So much really did happen this year: I stopped being a student, I moved to a new place for work, and the work itself changed. I still carry my uncertainty, and I am still looking for my direction. The baggage is as heavy as ever. In the new year, I need to learn some subtraction.
+
+At twenty-one, I couldn't take care of everything. At twenty-two, I still care about just as many things, and I hope I won't expect the person I am now to manage them all.
+
+This year, I always felt that I hadn't done things quite perfectly. I haven't yet learned to accept, or to embrace my own flaws with courage. As for feeling sure of myself in life, I think I am still not very confident.
+
+But now that we are about to part, perhaps I can still let go, and make peace with everything that happened in 2026.
+
+Well, it is time to say goodbye to my 2026.
+
+How do we say goodbye?
+
+The way we first met.
 
 </div>

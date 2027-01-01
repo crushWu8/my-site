@@ -8,8 +8,10 @@ nav: blog
       {% if page.collection == "treehole" %}
       <p class="post-kicker"><a href="{{ '/blog/' | relative_url }}">Blog</a> <span aria-hidden="true">/</span> <a href="{{ '/blog/treehole/' | relative_url }}">Tree Hole</a></p>
       {% endif %}
-      <h1>{{ page.title }}</h1>
+      <h1>{% if page.title_en %}<span class="zh" lang="zh-CN">{{ page.title }}</span><span class="en">{{ page.title_en }}</span>{% else %}{{ page.title }}{% endif %}</h1>
       <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%B %-d, %Y" }}</time>
+      {% if page.title_en %}{% include treehole-lang.html %}{% endif %}
+      {% if page.music %}{% include treehole-music.html %}{% endif %}
     </header>
     <div class="post-content">
       {{ content }}

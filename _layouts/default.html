@@ -10,6 +10,27 @@
   <link rel="stylesheet" href="{{ '/styles.css' | relative_url }}?v={{ site.time | date: '%s' }}">
   <script src="{{ '/assets/treehole-fx.js' | relative_url }}?v={{ site.time | date: '%s' }}" data-hole="{{ '/blog/treehole/' | relative_url }}" data-home="{{ '/' | relative_url }}"></script>
   {% if page.collection == "treehole" or page.column == "treehole" %}
+  {% comment %} Chinese or English entries: set before anything is painted. Chinese unless chosen otherwise; ?lang=en in a link also works. {% endcomment %}
+  <script>
+  (function(){
+    var root = document.documentElement, KEY = 'treeholeLang', asked = /[?&]lang=(zh|en)\b/.exec(location.search), l = asked && asked[1];
+    function save(v){ try { localStorage.setItem(KEY, v); } catch(e){} }
+    if (l) save(l); else try { l = localStorage.getItem(KEY); } catch(e){}
+    function use(v){
+      root.setAttribute('data-lang', v);
+      document.querySelectorAll('[data-set-lang]').forEach(function(b){ b.setAttribute('aria-pressed', String(b.dataset.setLang === v)); });
+    }
+    use(l === 'en' ? 'en' : 'zh');
+    document.addEventListener('DOMContentLoaded', function(){ use(root.dataset.lang); });
+    document.addEventListener('click', function(e){
+      var b = e.target.closest && e.target.closest('[data-set-lang]');
+      if (!b || b.dataset.setLang === root.dataset.lang) return;
+      save(b.dataset.setLang); use(b.dataset.setLang);
+      if (asked) history.replaceState(history.state, '', location.pathname + location.hash);
+      window.dispatchEvent(new Event('langchange'));
+    });
+  })();
+  </script>
   {% comment %} Inside the Tree Hole the browser's own page transition is used; pages outside don't opt in. {% endcomment %}
   <style>@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>
   {% endif %}

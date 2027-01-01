@@ -1,10 +1,32 @@
 ---
-title: A short title
-whisper: One line from the entry, shown under its title in the list
+title: 标题
+title_en: The title in English
+whisper: 卡片上显示的一句话
+whisper_en: The line shown on the card, in English
+image: /image/treehole/some-name.jpg
+image_alt: What the picture shows
+music:
+  zh: {title: 歌名, by: 歌手, service: netease, id: 123456}
+  en: {title: Song, by: Singer, service: youtube, id: abcdefghijk}
 ---
 
-Copy this file to _treehole/YYYY-MM-DD-some-name.md (for example 2026-12-22-late-night.md),
-change the title above, pick one line for whisper (or delete that line to show the opening words), and replace these lines with whatever you want to say.
+<div class="zh" lang="zh-CN" markdown="1">
+
+中文正文。
+
+</div>
+
+<div class="en" lang="en" markdown="1">
+
+The English version.
+
+</div>
+
+Copy this file to _treehole/YYYY-MM-DD-some-name.md (for example 2026-12-22-late-night.md) and replace the words.
 The date comes from the file name. Markdown works here the same way it does in posts.
+
+Only the title is required. For an entry in one language, delete title_en, whisper_en and both <div> wrappers, and just write.
+Pictures are 3:2 (960 x 640) in image/treehole/. Without one, the card shows the whisper on its own.
+music can have zh, en, both or neither. The id is the number in a music.163.com song link, or the code after v= in a YouTube link.
 
 This template is never published: Jekyll skips files whose names start with an underscore.

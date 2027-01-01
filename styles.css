@@ -293,21 +293,39 @@ h1{font-size:42px; font-weight:700; margin:0 0 22px}
 .light-core{stop-color:var(--hole-light); stop-opacity:.85}
 .light-edge{stop-color:var(--hole-light); stop-opacity:0}
 .halo-core{stop-color:var(--hole-light); stop-opacity:.13}
-/* one postcard at a time: the line is the picture, the title and date are its caption */
-.cards{list-style:none; display:flex; margin:38px 0 0; padding:0; overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:none}
-.cards::-webkit-scrollbar{display:none}
-.postcard{position:relative; flex:0 0 100%; box-sizing:border-box; scroll-snap-align:start; scroll-snap-stop:always; display:flex; flex-direction:column;
-  min-height:330px; padding:30px 34px 24px; border:1px solid var(--border-hover); border-radius:4px; background:var(--card-paper); transition:border-color .4s ease}
+/* entries as small picture cards, two to a row */
+.cards{list-style:none; display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,300px)); gap:24px; margin:16px 0 0; padding:0}
+.postcard{position:relative; overflow:hidden; border:1px solid var(--border-hover); border-radius:8px; background:var(--card-paper); transition:border-color .4s ease}
 .postcard:hover{border-color:var(--glow)}
-.postcard .whisper{margin:auto; max-width:22em; padding:20px 0; color:var(--text-strong); font-size:27px; line-height:1.75; text-align:center; overflow-wrap:anywhere}
-.postcard-foot{display:flex; justify-content:space-between; align-items:baseline; gap:20px; padding-top:16px; border-top:1px solid var(--border)}
-.postcard h3{margin:0; font-size:18px; font-weight:600; line-height:1.5}
+.postcard img{display:block; width:100%; height:auto}
+.postcard-text{padding:16px 18px 14px}
+.postcard h3{margin:0; font-size:20px; font-weight:600; line-height:1.45}
 .postcard h3 a:hover{text-decoration:none}
 .postcard h3 a::after{content:""; position:absolute; inset:0}  /* the whole card is the link */
-.postcard time{flex:none; color:var(--muted); font-size:14px}
-.cards-turn{display:flex; justify-content:center; align-items:center; gap:18px; margin-top:16px; color:var(--muted); font-size:15px}
-.cards-turn button{width:44px; height:44px; border:0; background:none; color:var(--text); font:inherit; font-size:20px; cursor:pointer}
-.cards-turn button:disabled{opacity:.25; cursor:default}
+.postcard .whisper{margin:4px 0 12px; color:var(--text); font-size:15px; line-height:1.7; overflow-wrap:anywhere}
+.postcard time{color:var(--muted); font-size:13px}
+
+/* Chinese / English */
+[data-lang="en"] .zh, [data-lang="zh"] .en{display:none}
+.lang-switch{display:flex; gap:4px; margin-top:30px}
+.lang-switch button{min-height:40px; padding:0 14px; border:0; border-radius:20px; background:none; color:var(--muted); font:inherit; font-size:15px; cursor:pointer}
+.lang-switch button:hover{color:var(--text-strong)}
+.lang-switch button[aria-pressed="true"]{background:var(--card-paper); color:var(--link); box-shadow:inset 0 0 0 1px var(--border-hover)}
+.post-header .lang-switch{justify-content:center; margin-top:18px}
+
+/* a song to read along to */
+.song{margin:22px auto 0; max-width:100%}
+.song-play{display:inline-flex; align-items:center; gap:14px; padding:12px 24px 12px 14px; border:1px solid var(--border-hover); border-radius:40px; background:var(--card-paper); color:var(--glow); font:inherit; text-align:left; cursor:pointer; transition:border-color .3s ease}
+.song-play[hidden]{display:none}
+.song-play:hover{border-color:var(--glow)}
+.song-play svg{flex:none}
+.song-title{display:block; color:var(--text-strong); font-size:16px; line-height:1.4}
+.song-by{display:block; color:var(--muted); font-size:13px; line-height:1.5}
+.song iframe{display:block; margin:0 auto; border:0; max-width:100%}
+.song-netease{width:330px; height:86px}
+.song-youtube{width:356px; height:200px; border-radius:8px}
+.song-out{display:inline-block; margin-top:8px; font-size:13px; color:var(--muted)}
+.song-out[hidden]{display:none}
 .notes-link{margin:24px 0 0; font-size:15px}
 
 /* a note left under an entry, and the owner's page of notes */
@@ -352,9 +370,7 @@ h1{font-size:42px; font-weight:700; margin:0 0 22px}
 @media (max-width:900px){
   .hollow{grid-template-columns:minmax(0,1fr); gap:28px; margin-top:34px}
   .hollow-figure{position:static; width:200px; margin:0 auto}
-  .postcard{min-height:280px; padding:22px 22px 18px}
-  .postcard .whisper{font-size:22px}
-  .postcard-foot{flex-wrap:wrap; gap:2px 16px}
+  .cards{grid-template-columns:minmax(0,300px)}
   .note{padding:22px 20px 16px}
   .note-row{flex-wrap:wrap}
   .note-row input{flex-basis:100%}
