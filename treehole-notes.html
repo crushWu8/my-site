@@ -1,0 +1,63 @@
+---
+layout: default
+title: Notes
+nav: blog
+column: treehole
+private: true
+permalink: /blog/treehole/notes/
+---
+{% comment %} The owner's page. The page itself holds nothing: notes come from site-stats only when the right key is sent. {% endcomment %}
+<main class="wrap">
+  <section class="inbox">
+    <p class="post-kicker"><a href="{{ '/blog/treehole/' | relative_url }}">← Tree Hole</a></p>
+    <h1>Notes</h1>
+    <form class="inbox-key" hidden>
+      <label for="owner-key">This page is for the owner. Enter the key once and this browser will remember it.</label>
+      <div class="note-row">
+        <input type="password" id="owner-key" required autocomplete="current-password">
+        <button type="submit">Open</button>
+      </div>
+    </form>
+    <p class="inbox-status" role="status"></p>
+    <ol class="inbox-list"></ol>
+    <button type="button" class="inbox-forget" hidden>Forget the key on this browser</button>
+  </section>
+</main>
+<script>
+(function(){
+  var KEY = 'treeholeKey', $ = function(q){ return document.querySelector(q); };
+  var ask = $('.inbox-key'), status = $('.inbox-status'), list = $('.inbox-list'), forget = $('.inbox-forget'), key = null;
+  try { key = localStorage.getItem(KEY); } catch(e){}
+  function api(path, method){ return statsFetch(path, { method: method || 'GET', headers: { Authorization: 'Bearer ' + key } }); }
+  function el(tag, cls, text){ var x = document.createElement(tag); x.className = cls; x.textContent = text; return x; }  // textContent: a note can never run as code
+  function locked(msg){ ask.hidden = false; forget.hidden = true; list.textContent = ''; status.textContent = msg || ''; }
+
+  function load(){
+    status.textContent = 'Opening…';
+    api('/api/notes').then(function(r){
+      if (r.status === 401) { try { localStorage.removeItem(KEY); } catch(e){} locked('That key doesn\u2019t fit.'); return; }
+      if (!r.ok) throw r.status;
+      return r.json().then(function(d){
+        try { localStorage.setItem(KEY, key); } catch(e){}
+        ask.hidden = true; forget.hidden = false; list.textContent = '';
+        status.textContent = d.notes.length ? d.notes.length + (d.more ? '+' : '') + (d.notes.length === 1 ? ' note' : ' notes') : 'No notes yet.';
+        d.notes.forEach(function(n){
+          var li = el('li', 'inbox-note', ''), del = el('button', 'inbox-delete', 'Delete');
+          li.appendChild(el('p', 'inbox-text', n.text));
+          li.appendChild(el('p', 'inbox-meta', [n.name || 'Someone', n.title, new Date(n.time).toLocaleString()].filter(Boolean).join(' · ')));
+          del.type = 'button';
+          del.onclick = function(){
+            if (!confirm('Delete this note for good?')) return;
+            api('/api/notes?id=' + n.id, 'DELETE').then(function(r){ if (!r.ok) throw r.status; li.remove(); })
+              .catch(function(){ status.textContent = 'Couldn\u2019t delete it. Please try again.'; });
+          };
+          li.appendChild(del); list.appendChild(li);
+        });
+      });
+    }).catch(function(){ if (!list.children.length) ask.hidden = !!key && ask.hidden; status.textContent = 'Couldn\u2019t reach the notes. Please reload in a moment.'; });
+  }
+  ask.addEventListener('submit', function(e){ e.preventDefault(); key = $('#owner-key').value.trim(); if (key) load(); });
+  forget.addEventListener('click', function(){ try { localStorage.removeItem(KEY); } catch(e){} key = null; $('#owner-key').value = ''; locked('Forgotten.'); });
+  if (key) load(); else locked();
+})();
+</script>

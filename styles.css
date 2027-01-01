@@ -262,14 +262,14 @@ h1{font-size:42px; font-weight:700; margin:0 0 22px}
   --bg:#14110f; --text:#d6cbc1; --text-strong:#ded4ca; --muted:#9a8d83; --link:#ded4ca;
   --border:#2b231d; --border-hover:#4a3a2d; --code-bg:#211b17;
   --nav-bg:rgba(20,17,15,.75); --nav-border:rgba(212,155,91,.16);
-  --glow:#d49b5b; --lamp:rgba(200,146,74,.09);
+  --card-paper:#1e1915; --glow:#d49b5b; --lamp:rgba(200,146,74,.09);
   --ring:#40332a; --hole-top:#120f0d; --hole-bottom:#3a2a1a; --hole-light:#c8924a;
 }
 :root.treehole[data-theme="light"]{
   --bg:#f5efeb; --text:#2d2520; --text-strong:#2d2520; --muted:#72655b; --link:#2d2520;
   --border:#e4d9ce; --border-hover:#cdbba9; --code-bg:#ebe1d8;
   --nav-bg:rgba(245,239,235,.82); --nav-border:rgba(158,88,40,.14);
-  --glow:#9e5828; --lamp:rgba(158,88,40,.08);
+  --card-paper:#fffaf3; --glow:#9e5828; --lamp:rgba(158,88,40,.08);
   --ring:#e2d6c7; --hole-top:#4a3528; --hole-bottom:#7a5638; --hole-light:#f0b878;
 }
 .treehole body{font-family:Baskerville,Georgia,"Songti SC","Source Han Serif SC","Noto Serif CJK SC",STSong,FangSong,KaiTi,serif;
@@ -293,20 +293,55 @@ h1{font-size:42px; font-weight:700; margin:0 0 22px}
 .light-core{stop-color:var(--hole-light); stop-opacity:.85}
 .light-edge{stop-color:var(--hole-light); stop-opacity:0}
 .halo-core{stop-color:var(--hole-light); stop-opacity:.13}
-.treehole-list{list-style:none; padding:0; margin:44px 0 0}
-.treehole-item{position:relative; padding:26px 0; border-top:1px solid var(--border)}
-.treehole-item h3{font-size:26px; font-weight:600; line-height:1.4; margin:0 0 6px}
-.treehole-item h3 a{transition:color .3s ease}
-.treehole-item h3 a:hover{text-decoration:none}
-.treehole-item h3 a::after{content:""; position:absolute; inset:0}  /* the whole row is the link */
-.treehole-item:hover h3 a{color:var(--glow)}
-.treehole-item .whisper{margin:0 0 10px; color:var(--text); font-size:17px; line-height:1.8}
-.treehole-item time{color:var(--muted); font-size:14px}
+/* one postcard at a time: the line is the picture, the title and date are its caption */
+.cards{list-style:none; display:flex; margin:38px 0 0; padding:0; overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:none}
+.cards::-webkit-scrollbar{display:none}
+.postcard{position:relative; flex:0 0 100%; box-sizing:border-box; scroll-snap-align:start; scroll-snap-stop:always; display:flex; flex-direction:column;
+  min-height:330px; padding:30px 34px 24px; border:1px solid var(--border-hover); border-radius:4px; background:var(--card-paper); transition:border-color .4s ease}
+.postcard:hover{border-color:var(--glow)}
+.postcard .whisper{margin:auto; max-width:22em; padding:20px 0; color:var(--text-strong); font-size:27px; line-height:1.75; text-align:center; overflow-wrap:anywhere}
+.postcard-foot{display:flex; justify-content:space-between; align-items:baseline; gap:20px; padding-top:16px; border-top:1px solid var(--border)}
+.postcard h3{margin:0; font-size:18px; font-weight:600; line-height:1.5}
+.postcard h3 a:hover{text-decoration:none}
+.postcard h3 a::after{content:""; position:absolute; inset:0}  /* the whole card is the link */
+.postcard time{flex:none; color:var(--muted); font-size:14px}
+.cards-turn{display:flex; justify-content:center; align-items:center; gap:18px; margin-top:16px; color:var(--muted); font-size:15px}
+.cards-turn button{width:44px; height:44px; border:0; background:none; color:var(--text); font:inherit; font-size:20px; cursor:pointer}
+.cards-turn button:disabled{opacity:.25; cursor:default}
+.notes-link{margin:24px 0 0; font-size:15px}
+
+/* a note left under an entry, and the owner's page of notes */
+.note-box{margin:88px 0 64px}
+.note{padding:26px 28px 20px; background:var(--card-paper); border:1px solid var(--border-hover); border-radius:3px; transform:rotate(-.6deg); box-shadow:0 12px 30px rgba(0,0,0,.14)}
+.note-ask{display:block; color:var(--text-strong); font-size:19px; line-height:1.6}
+.note-hint{margin:2px 0 14px; color:var(--muted); font-size:14px}
+.note textarea, .note-row input{box-sizing:border-box; width:100%; border:0; border-bottom:1px solid var(--border-hover); border-radius:0; background:transparent; color:var(--text-strong); font:inherit; font-size:16px}
+.note textarea{display:block; resize:vertical; padding:0; line-height:32px;
+  background:repeating-linear-gradient(transparent 0 31px,var(--border) 31px 32px) local}  /* ruled paper */
+.note-row{display:flex; gap:18px; align-items:flex-end; margin-top:16px}
+.note-row input{flex:1; min-width:0; height:44px}
+.note-row input::placeholder{color:var(--muted); opacity:1}
+.note-row button{flex:none; height:44px; padding:0 20px; border:1px solid var(--glow); border-radius:22px; background:none; color:var(--link); font:inherit; font-size:15px; cursor:pointer}
+.note-row button:hover{background:var(--glow); color:var(--bg)}
+.note-row button:disabled{opacity:.5; cursor:default}
+.note-status{min-height:22px; margin:10px 0 0; color:var(--muted); font-size:14px}
+.note-done{margin:0; padding:40px 0; text-align:center; color:var(--text); outline:none}
+.inbox{max-width:640px; margin:0 auto}
+.inbox-key label{display:block; max-width:30em; color:var(--muted); line-height:1.7}
+.inbox-status{color:var(--muted)}
+.inbox-list{list-style:none; margin:24px 0 0; padding:0}
+.inbox-note{margin-bottom:22px; padding:22px 26px 14px; background:var(--card-paper); border:1px solid var(--border-hover); border-radius:3px}
+.inbox-text{margin:0 0 12px; white-space:pre-wrap; overflow-wrap:anywhere; line-height:1.8; color:var(--text-strong)}
+.inbox-meta{margin:0; color:var(--muted); font-size:14px}
+.inbox-delete, .inbox-forget{min-height:40px; padding:0; border:0; background:none; color:var(--muted); font:inherit; font-size:14px; text-decoration:underline; cursor:pointer}
+/* inside the Tree Hole, a card's title travels to the top of its entry and back */
+.postcard.on h3, .treehole .post-header h1{view-transition-name:entry-title; width:fit-content}
+::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*){animation-duration:.7s}
 
 /* reading page: the title alone first, then a narrow column, closed with a dab of mud */
 .treehole .post{max-width:580px; margin:0 auto; padding-bottom:16vh}
 .treehole .post-header{min-height:58vh; min-height:58svh; margin:0 0 24px; display:flex; flex-direction:column; justify-content:center; text-align:center}
-.treehole .post-header h1{font-size:40px; line-height:1.35; margin:14px 0}
+.treehole .post-header h1{font-size:40px; line-height:1.35; margin:14px auto}
 .treehole .post-content{font-size:17px; line-height:2}
 .treehole .post-content p{margin-bottom:22px}
 .treehole .post-content hr{border:0; width:5px; height:5px; margin:76px auto; border-radius:50%; background:var(--border-hover)}  /* a pause, not a line */
@@ -315,9 +350,14 @@ h1{font-size:42px; font-weight:700; margin:0 0 22px}
 /* the menu stays at the top of the page, so nothing floats over the words */
 .treehole:has(.post) .nav{position:absolute}
 @media (max-width:900px){
-  .hollow{grid-template-columns:1fr; gap:28px; margin-top:34px}
+  .hollow{grid-template-columns:minmax(0,1fr); gap:28px; margin-top:34px}
   .hollow-figure{position:static; width:200px; margin:0 auto}
-  .treehole-item h3{font-size:23px}
+  .postcard{min-height:280px; padding:22px 22px 18px}
+  .postcard .whisper{font-size:22px}
+  .postcard-foot{flex-wrap:wrap; gap:2px 16px}
+  .note{padding:22px 20px 16px}
+  .note-row{flex-wrap:wrap}
+  .note-row input{flex-basis:100%}
   .treehole .post-header{min-height:46vh; min-height:46svh}
   .treehole .post-header h1{font-size:32px}
 }

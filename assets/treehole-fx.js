@@ -1,13 +1,15 @@
-// Transition between the blog's Posts and Tree Hole tabs. The idea, "The Whisper Aperture", is Gemini's.
-// Going in: warmth spreads from the clicked tab until it covers the page, a few rings appear, and on
+// Transition between the Tree Hole and the rest of the site, whichever link is used. The idea, "The Whisper Aperture", is Gemini's.
+// Going in: warmth spreads from the clicked link until it covers the page, a few rings appear, and on
 // the Tree Hole page they breathe out and fade. Coming out is the reverse and shorter: the rings
-// gather, and on the Posts page the warmth draws back into the Tree Hole tab.
-// Loaded by _layouts/default.html on both pages.
+// gather, and the warmth draws back into the Tree Hole tab, or simply lifts on pages without one.
+// Loaded by _layouts/default.html on every page. Moving around inside the Tree Hole is not handled here:
+// that is the browser's own page transition (see @view-transition in the layout and styles.css).
 // Only transform and opacity are animated, so the graphics card does the work and a busy page
 // can't make it stutter. Skipped for reduced motion, new tabs, and direct visits.
 (function(){
   var LEAVE = 1350, ENTER = 1300;  // milliseconds, going in: covering the blog, then opening the Tree Hole
   var CLOSE = 600, RETURN = 1000;  // coming out: covering the Tree Hole, then drawing back to the tab
+  var HOLE = document.currentScript.dataset.hole, HOME = document.currentScript.dataset.home;
   var KEY = 'treeholeMove', root = document.documentElement;
   var still = (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) || !root.animate;
   var SOFT = 'cubic-bezier(.4,0,.3,1)';
@@ -42,7 +44,7 @@
     return el.animate(frames, { duration: ms, delay: delay || 0, easing: easing || SOFT, fill: 'both' });
   }
 
-  // The spreading warmth: a small soft disc centred on the Tree Hole tab. "full" is the scale at which
+  // The spreading warmth: a small soft disc centred on a link. "full" is the scale at which
   // its solid part reaches the farthest corner of the window.
   function wave(c, tab){
     var b = tab.getBoundingClientRect(), x = b.left + b.width / 2, y = b.top + b.height / 2;
@@ -52,7 +54,7 @@
     return { el: el, full: Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y)) / 138 };
   }
 
-  var inside = root.classList.contains('treehole');  // are we on the Tree Hole page?
+  var inside = root.classList.contains('treehole');  // are we in the Tree Hole (its list or an entry)?
 
   // Second half, on the page being opened. This runs in <head>, so the cover is up before anything is painted.
   var arrival = ['', 0];
@@ -84,10 +86,15 @@
 
   // First half, on the page being left: cover it, then follow the link.
   var leaving = null;
+  // Does this link open a page of this site on the other side of the Tree Hole's edge?
+  function crosses(a){
+    return a.origin === location.origin && a.pathname.indexOf(HOME) === 0 && /(\/|\.html)$/.test(a.pathname) &&
+      !a.target && !a.hasAttribute('download') && (a.pathname.indexOf(HOLE) === 0) !== inside;
+  }
   function clear(){ if (leaving) { leaving.remove(); leaving = null; } }
   document.addEventListener('click', function(e){
-    var a = e.target.closest && e.target.closest(inside ? 'a[data-posts]' : 'a[data-treehole]');
-    if (!a || still || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    var a = e.target.closest && e.target.closest('a[href]');
+    if (!a || still || !crosses(a) || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     e.preventDefault();
     if (leaving) return;
     var c = cover(), last;

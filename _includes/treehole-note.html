@@ -1,0 +1,52 @@
+{% comment %}
+  A note to leave under a Tree Hole entry. Only the site owner can read it (/blog/treehole/notes/).
+  Stored by the site-stats repo (POST /api/notes). Chinese entries get Chinese wording.
+{% endcomment %}
+{% if page.content contains 'lang="zh' %}
+  {% assign ask = "读到这里，想说点什么吗？" %}{% assign hint = "写不写都可以。只有我会看到。" %}
+  {% assign who = "你是谁（可以不填）" %}{% assign send = "放进树洞" %}{% assign sending = "正在放进去…" %}
+  {% assign done = "封好了。谢谢你，我会看到的。" %}{% assign fail = "没放进去，你写的还在，请再试一次。" %}{% assign many = "今天写得有点多，过一个小时再来吧。" %}
+{% else %}
+  {% assign ask = "Anything you'd like to say?" %}{% assign hint = "Only if you feel like it. Only I will see it." %}
+  {% assign who = "Who you are (optional)" %}{% assign send = "Leave it in the hollow" %}{% assign sending = "Leaving it…" %}
+  {% assign done = "Sealed. Thank you, I'll read it." %}{% assign fail = "That didn't go through. Your words are still here, please try again." %}{% assign many = "That's a lot of notes. Please come back in an hour." %}
+{% endif %}
+<section class="note-box"{% if page.content contains 'lang="zh' %} lang="zh-CN"{% endif %}>
+  <form class="note" data-sending="{{ sending }}" data-fail="{{ fail }}" data-many="{{ many }}" data-entry="{{ page.url }}" data-title="{{ page.title | escape }}">
+    <label class="note-ask" for="note-text">{{ ask }}</label>
+    <p class="note-hint" id="note-hint">{{ hint }}</p>
+    <textarea id="note-text" name="text" rows="4" maxlength="2000" required aria-describedby="note-hint"></textarea>
+    <div class="note-row">
+      <input type="text" name="name" maxlength="60" autocomplete="off" placeholder="{{ who }}" aria-label="{{ who }}">
+      <button type="submit">{{ send }}</button>
+    </div>
+    <p class="note-status" role="status"></p>
+  </form>
+  <p class="note-done" tabindex="-1" hidden>{{ done }}</p>
+</section>
+<script>
+(function(){
+  var form = document.querySelector('.note'), status = form.querySelector('.note-status'), btn = form.querySelector('button'), id = null;
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var text = form.text.value.trim();
+    if (!text || btn.disabled) return;
+    // one id per note, kept while retrying, so the same note is never stored twice
+    id = id || Array.from(crypto.getRandomValues(new Uint8Array(16)), function(x){ return ('0' + x.toString(16)).slice(-2); }).join('');
+    btn.disabled = true;
+    status.textContent = form.dataset.sending;
+    statsFetch('/api/notes', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ id: id, text: text, name: form.elements.name.value, entry: form.dataset.entry, title: form.dataset.title }) })
+    .then(function(r){ if (!r.ok) throw r.status; sealed(); })
+    .catch(function(err){ btn.disabled = false; status.textContent = err === 429 ? form.dataset.many : form.dataset.fail; });
+  });
+  // the note folds up and drops into the hollow
+  function sealed(){
+    var done = document.querySelector('.note-done');
+    function show(){ form.hidden = true; done.hidden = false; done.focus({ preventScroll: true }); }
+    if (!form.animate || matchMedia('(prefers-reduced-motion: reduce)').matches) return show();
+    form.animate([{ transform: 'rotate(-.6deg)', opacity: 1 }, { transform: 'scale(.5) rotate(-4deg)', opacity: 1, offset: .55 }, { transform: 'translateY(90px) scale(.04) rotate(-8deg)', opacity: 0 }],
+      { duration: 1100, easing: 'cubic-bezier(.5,0,.4,1)', fill: 'forwards' }).onfinish = show;
+  }
+})();
+</script>

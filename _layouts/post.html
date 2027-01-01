@@ -58,6 +58,7 @@ nav: blog
     {% endif %}
 
     {% if page.collection == "treehole" %}
+    {% include treehole-note.html %}
     <p class="post-back"><a href="{{ '/blog/treehole/' | relative_url }}">← Tree Hole</a></p>
     {% else %}
     <p class="post-back"><a href="{{ '/blog/' | relative_url }}">← All posts</a></p>

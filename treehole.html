@@ -20,32 +20,71 @@ column: treehole
         <p class="column-intro">In Wong Kar-wai's <em>In the Mood for Love</em>, there is an old custom: if you have a secret you can't tell anyone, you climb a mountain, find a tree, carve a hole in it, whisper the secret inside, and seal it with mud. This is my tree hole, for small thoughts, passing moods, and things I just need to say out loud.</p>
 
         {% if entries.size > 0 %}
-        <ol class="treehole-list">
+        <ol class="cards" aria-label="Entries"{% if entries.size > 1 %} tabindex="0"{% endif %}>
           {% for entry in entries %}
-          <li class="treehole-item">
-            <h3><a href="{{ entry.url | relative_url }}">{{ entry.title }}</a></h3>
-            {% comment %} "whisper" in the entry's front matter is the line shown here; without it, the opening words are. {% endcomment %}
+          <li class="postcard">
+            {% comment %} "whisper" in the entry's front matter is the line on the card; without it, the opening words are. {% endcomment %}
             {% assign opening = entry.content | strip_html | normalize_whitespace | truncate: 60, "…" %}
             <p class="whisper">{{ entry.whisper | default: opening }}</p>
-            <time datetime="{{ entry.date | date_to_xmlschema }}">{{ entry.date | date: "%B %-d, %Y" }}</time>
+            <div class="postcard-foot">
+              <h3><a href="{{ entry.url | relative_url }}">{{ entry.title }}</a></h3>
+              <time datetime="{{ entry.date | date_to_xmlschema }}">{{ entry.date | date: "%B %-d, %Y" }}</time>
+            </div>
           </li>
           {% endfor %}
         </ol>
+        {% if entries.size > 1 %}
+        <div class="cards-turn">
+          <button type="button" data-turn="-1" aria-label="Newer entry">←</button>
+          <span aria-live="polite"><span class="card-now">1</span> / {{ entries.size }}</span>
+          <button type="button" data-turn="1" aria-label="Older entry">→</button>
+        </div>
+        {% endif %}
         {% else %}
         <p class="empty">Nothing whispered here yet.</p>
         {% endif %}
+        <p class="notes-link" hidden><a href="{{ '/blog/treehole/notes/' | relative_url }}">Notes left for you</a></p>
       </div>
     </div>
   </section>
 </main>
 <script>
-// Pointing at an entry lights the ring it left on the tree.
+// One card at a time. The card in view lights the ring it left on the tree.
 (function(){
-  var rings = document.querySelectorAll('[data-ring]');
-  document.querySelectorAll('.treehole-item').forEach(function(item, i){
-    function lit(on){ return function(){ rings[i].classList.toggle('lit', on); }; }
-    item.addEventListener('mouseenter', lit(true)); item.addEventListener('mouseleave', lit(false));
-    item.addEventListener('focusin', lit(true)); item.addEventListener('focusout', lit(false));
-  });
+  var deck = document.querySelector('.cards');
+  if (!deck) return;
+  var cards = deck.children, rings = document.querySelectorAll('[data-ring]'), turns = document.querySelectorAll('[data-turn]');
+  var now = document.querySelector('.card-now'), at = -1, KEY = 'treeholeCard';
+  function show(i){
+    i = Math.max(0, Math.min(cards.length - 1, i));
+    if (i === at) return;
+    if (at >= 0) { cards[at].classList.remove('on'); rings[at].classList.remove('lit'); }
+    at = i;
+    cards[i].classList.add('on'); rings[i].classList.add('lit');
+    if (now) now.textContent = i + 1;
+    turns.forEach(function(b){ b.disabled = !cards[i + +b.dataset.turn]; });
+    try { sessionStorage.setItem(KEY, cards[i].querySelector('a').getAttribute('href')); } catch(e){}
+  }
+  function place(){ return Math.round(deck.scrollLeft / deck.clientWidth); }
+  turns.forEach(function(b){ b.addEventListener('click', function(){
+    deck.scrollTo({ left: (place() + +b.dataset.turn) * deck.clientWidth, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  }); });
+  // coming back from an entry, its card is still on top
+  var last = null, first = 0;
+  try { last = sessionStorage.getItem(KEY); } catch(e){}
+  for (var i = 0; i < cards.length; i++) if (cards[i].querySelector('a').getAttribute('href') === last) first = i;
+  deck.scrollLeft = first * deck.clientWidth;
+  show(first);
+  deck.addEventListener('scroll', function(){ show(place()); }, { passive: true });
+  deck.addEventListener('focusin', function(e){ var c = e.target.closest('.postcard'); if (c) show([].indexOf.call(cards, c)); });
+})();
+// Only in the owner's browser, where the key is saved: a way to the notes.
+(function(){
+  var key = null, p = document.querySelector('.notes-link');
+  try { key = localStorage.getItem('treeholeKey'); } catch(e){}
+  if (!key) return;
+  p.hidden = false;
+  statsFetch('/api/notes', { headers: { Authorization: 'Bearer ' + key } }).then(function(r){ return r.ok ? r.json() : null; })
+    .then(function(d){ if (d) p.firstChild.textContent += ' (' + d.notes.length + (d.more ? '+' : '') + ')'; }).catch(function(){});
 })();
 </script>
