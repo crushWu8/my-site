@@ -4,7 +4,7 @@ title_en: As We Said Hello
 whisper: 有些时候，告别是无声的。
 whisper_en: Some goodbyes are silent.
 image: /image/treehole/the-way-we-first-met.jpg
-image_alt: Two people waiting under a street lamp at dusk as a bus comes down the road
+image_alt: Blurred warm lights seen through a fogged window at dusk
 music:
   title: Home Was You
   by: Scott Buckley
