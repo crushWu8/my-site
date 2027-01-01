@@ -6,8 +6,10 @@ whisper_en: Sometimes, goodbyes are silent.
 image: /image/treehole/the-way-we-first-met.jpg
 image_alt: Two people waiting under a street lamp at dusk as a bus comes down the road
 music:
-  zh: {title: "那些花儿（吉他版）", by: 朴树, service: netease, id: 139392}
-  en: {title: The Night We Met, by: Lord Huron, service: youtube, id: KtlgYxa6BMU}
+  title: Home Was You
+  by: Scott Buckley
+  file: /assets/audio/home-was-you.mp3
+  credit: "'Home Was You' by Scott Buckley, released under CC BY 4.0. www.scottbuckley.com.au"
 ---
 
 <div class="zh" lang="zh-CN" markdown="1">

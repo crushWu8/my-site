@@ -1,38 +1,30 @@
 {% comment %}
-  A song to read along to, from "music" in the entry's front matter. The player (NetEase Cloud Music or YouTube)
-  is loaded only when someone presses play, and keeps playing while they scroll.
+  A song to read along to, from "music" in the entry's front matter. The file is served from this site (assets/audio),
+  so nobody is sent to a music platform. It is downloaded only when someone presses play, and keeps playing while they scroll.
+  Only use recordings whose licence allows this; "credit" is the wording the licence asks for.
 {% endcomment %}
-{% assign only = nil %}{% if page.music.zh == nil or page.music.en == nil or page.title_en == nil %}{% assign only = true %}{% endif %}
-{% assign langs = "zh,en" | split: "," %}
-{% for l in langs %}{% assign song = page.music[l] %}{% if song %}
-<div class="song{% unless only %} {{ l }}{% endunless %}"{% if l == 'zh' %} lang="zh-CN"{% endif %}>
-  {% if song.service == 'netease' %}
-  {% capture src %}https://music.163.com/outchain/player?type=2&id={{ song.id }}&auto=1&height=66{% endcapture %}{% capture out %}https://music.163.com/song?id={{ song.id }}{% endcapture %}
-  {% else %}
-  {% capture src %}https://www.youtube-nocookie.com/embed/{{ song.id }}?autoplay=1&playsinline=1{% endcapture %}{% capture out %}https://www.youtube.com/watch?v={{ song.id }}{% endcapture %}
-  {% endif %}
-  <button type="button" class="song-play" data-src="{{ src | escape }}" data-service="{{ song.service }}">
-    <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M16 13.2v13.6L27 20z" fill="currentColor"/></svg>
-    <span><span class="song-title">{{ song.title }}</span><span class="song-by">{{ song.by }} · {% if l == 'zh' %}边听边读{% else %}play while you read{% endif %}</span></span>
-  </button>
-  <a class="song-out" href="{{ out }}" target="_blank" rel="noopener" hidden>{% if l == 'zh' %}放不出来？去网易云听{% else %}Not playing? Open it on {% if song.service == 'netease' %}NetEase{% else %}YouTube{% endif %}{% endif %}</a>
+<div class="song">
+  <div class="song-player">
+    <button type="button" class="song-toggle" aria-pressed="false" aria-label="{{ page.music.title | escape }}">
+      <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="none" stroke="currentColor" stroke-width="1.5"/><path class="icon-play" d="M16 13.2v13.6L27 20z" fill="currentColor"/><path class="icon-pause" d="M14.5 13.5h3.6v13h-3.6zM21.9 13.5h3.6v13h-3.6z" fill="currentColor"/></svg>
+    </button>
+    <div class="song-info">
+      <span class="song-title">{{ page.music.title }}</span>
+      <span class="song-by">{% if page.title_en %}<span class="zh" lang="zh-CN">边听边读</span><span class="en">play while you read</span>{% else %}{{ page.music.by }}{% endif %}</span>
+      <input class="song-bar" type="range" min="0" max="1000" value="0" aria-label="Position in the song">
+    </div>
+  </div>
+  {% if page.music.credit %}<p class="song-credit">{{ page.music.credit }}</p>{% endif %}
+  <audio src="{{ page.music.file | relative_url }}" preload="none" loop></audio>
 </div>
-{% endif %}{% endfor %}
 <script>
 (function(){
-  var songs = document.querySelectorAll('.song');
-  function stop(box){ var f = box.querySelector('iframe'); if (f) { f.remove(); box.querySelector('.song-play').hidden = false; box.querySelector('.song-out').hidden = true; } }
-  songs.forEach(function(box){
-    var b = box.querySelector('.song-play');
-    b.addEventListener('click', function(){
-      songs.forEach(stop);
-      var f = document.createElement('iframe');
-      f.className = 'song-' + b.dataset.service; f.title = b.querySelector('.song-title').textContent;
-      f.allow = 'autoplay; encrypted-media'; f.src = b.dataset.src;
-      box.insertBefore(f, b); b.hidden = true; box.querySelector('.song-out').hidden = false;
-    });
-  });
-  // the other language has its own song: don't leave this one playing out of sight
-  window.addEventListener('langchange', function(){ songs.forEach(function(box){ if (!box.offsetParent) stop(box); }); });
+  var box = document.querySelector('.song'), a = box.querySelector('audio'), b = box.querySelector('.song-toggle'), bar = box.querySelector('.song-bar'), held = false;
+  function paint(){ bar.style.setProperty('--at', bar.value / 10 + '%'); }
+  b.addEventListener('click', function(){ if (a.paused) a.play().catch(function(){}); else a.pause(); });
+  ['play', 'pause'].forEach(function(t){ a.addEventListener(t, function(){ b.setAttribute('aria-pressed', String(!a.paused)); box.classList.toggle('on', !a.paused); }); });
+  a.addEventListener('timeupdate', function(){ if (!held && a.duration) { bar.value = a.currentTime / a.duration * 1000; paint(); } });
+  bar.addEventListener('input', function(){ held = true; paint(); });
+  bar.addEventListener('change', function(){ held = false; if (a.duration) a.currentTime = bar.value / 1000 * a.duration; });
 })();
 </script>

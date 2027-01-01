@@ -314,18 +314,18 @@ h1{font-size:42px; font-weight:700; margin:0 0 22px}
 .post-header .lang-switch{justify-content:center; margin-top:18px}
 
 /* a song to read along to */
-.song{margin:22px auto 0; max-width:100%}
-.song-play{display:inline-flex; align-items:center; gap:14px; padding:12px 24px 12px 14px; border:1px solid var(--border-hover); border-radius:40px; background:var(--card-paper); color:var(--glow); font:inherit; text-align:left; cursor:pointer; transition:border-color .3s ease}
-.song-play[hidden]{display:none}
-.song-play:hover{border-color:var(--glow)}
-.song-play svg{flex:none}
+.song{width:300px; max-width:100%; margin:22px auto 0}
+.song-player{display:flex; align-items:center; gap:14px; padding:12px 24px 12px 14px; border:1px solid var(--border-hover); border-radius:40px; background:var(--card-paper); text-align:left}
+.song-toggle{flex:none; display:flex; padding:0; border:0; border-radius:50%; background:none; color:var(--glow); cursor:pointer}
+.song .icon-pause, .song.on .icon-play{display:none}
+.song.on .icon-pause{display:inline}
+.song-info{flex:1; min-width:0}
 .song-title{display:block; color:var(--text-strong); font-size:16px; line-height:1.4}
 .song-by{display:block; color:var(--muted); font-size:13px; line-height:1.5}
-.song iframe{display:block; margin:0 auto; border:0; max-width:100%}
-.song-netease{width:330px; height:86px}
-.song-youtube{width:356px; height:200px; border-radius:8px}
-.song-out{display:inline-block; margin-top:8px; font-size:13px; color:var(--muted)}
-.song-out[hidden]{display:none}
+.song-bar{-webkit-appearance:none; appearance:none; display:block; width:100%; height:18px; margin:0; background:linear-gradient(var(--glow) 0 0) 0 50%/var(--at,0%) 2px no-repeat, linear-gradient(var(--border-hover) 0 0) 0 50%/100% 2px no-repeat; cursor:pointer}
+.song-bar::-webkit-slider-thumb{-webkit-appearance:none; width:10px; height:10px; border-radius:50%; background:var(--glow)}
+.song-bar::-moz-range-thumb{width:10px; height:10px; border:0; border-radius:50%; background:var(--glow)}
+.song-credit{margin:8px 0 0; color:var(--muted); font-size:12px; line-height:1.5}
 .notes-link{margin:24px 0 0; font-size:15px}
 
 /* a note left under an entry, and the owner's page of notes */
